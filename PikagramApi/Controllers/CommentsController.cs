@@ -11,7 +11,6 @@ namespace PikagramApi.Controllers;
 
 [Authorize]
 [ApiController]
-[Route("api/comments")]
 public class CommentsController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{commentId:guid}/delete")]

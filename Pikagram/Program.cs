@@ -14,7 +14,8 @@ builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     // Connection String mám v appsettings.json
-    options.UseLazyLoadingProxies().UseSqlite(builder.Configuration.GetConnectionString("MainDb"));
+    options.UseLazyLoadingProxies().UseSqlite(
+        builder.Configuration.GetConnectionString("MainDb"));
 });
 
 builder.Services.AddRouting(options =>

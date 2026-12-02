@@ -10,7 +10,6 @@ namespace PikagramApi.Controllers;
 
 [Authorize]
 [ApiController]
-[Route("api/users")]
 public class UserController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{requestedUserId:guid}/follow")]

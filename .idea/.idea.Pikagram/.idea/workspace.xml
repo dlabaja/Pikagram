@@ -12,57 +12,25 @@
   <component name="ChangeListManager">
     <list default="true" id="0343df2c-5bd8-4bc8-ae61-94f96b559a01" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Pikagram/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Pikagram/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/AppDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/AppDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/Api/ApiCommentsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Controllers/CommentsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/Api/ApiPostsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Controllers/PostsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/Api/ApiUserController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Controllers/UserController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/PostsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/PostsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/ProfileController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/ProfileController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/SearchController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/SearchController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/UserController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/UserController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Enums/LikedType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Enums/LikedType.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Enums/MediaType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Enums/MediaType.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121143942_InitialCreate.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121143942_InitialCreate.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121143942_InitialCreate.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121143942_InitialCreate.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121174819_removedDateBorn.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121174819_removedDateBorn.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121174819_removedDateBorn.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121174819_removedDateBorn.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121231126_postDate.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231126_postDate.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121231126_postDate.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231126_postDate.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121231226_postDate2.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231226_postDate2.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121231226_postDate2.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231226_postDate2.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121234157_commentUpdate.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121234157_commentUpdate.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261121234157_commentUpdate.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121234157_commentUpdate.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261122163719_likesConstraint.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261122163719_likesConstraint.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261122163719_likesConstraint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261122163719_likesConstraint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261122194810_zkurvenejEFmiToNenamapoval.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261122194810_zkurvenejEFmiToNenamapoval.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261122194810_zkurvenejEFmiToNenamapoval.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261122194810_zkurvenejEFmiToNenamapoval.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261123232639_fix.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261123232639_fix.Designer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/20261123232639_fix.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261123232639_fix.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Migrations/AppDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/AppDbContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Models/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Models/Comment.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Models/Follower.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Models/Follower.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Models/Like.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Models/Like.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Models/Message.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Models/Message.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Models/Post.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Models/Post.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Models/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Models/User.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Pikagram.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Pikagram.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Services/MediaService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Services/MediaService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Utils/UrlUtils.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Utils/UrlUtils.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Utils/UserManagerUtils.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Utils/UserManagerUtils.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Home/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Home/Index.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Message/MessagePage.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Message/MessagePage.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Posts/Edit.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Posts/Edit.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Posts/PostPage.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Posts/PostPage.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Profile/Followers.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Profile/Followers.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Profile/Following.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Profile/Following.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Search/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Search/Index.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_Post.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_Post.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_PostPreview.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_PostPreview.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Views/_ViewImports.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/_ViewImports.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_Comment.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_Comment.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Shared/_Layout.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Shared/_Layout.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pikagram/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/appsettings.Development.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pikagram/wwwroot/js/site.js" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/wwwroot/js/site.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramApi/Controllers/CommentsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Controllers/CommentsController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramApi/Controllers/PostsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Controllers/PostsController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramApi/Controllers/UserController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Controllers/UserController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/PikagramApi/PikagramApi.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/PikagramApi.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramShared/Class1.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramShared/PikagramShared.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/PikagramShared.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramApi/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramApi/Properties/launchSettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/Properties/launchSettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramApi/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramApi/appsettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261121143942_InitialCreate.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121143942_InitialCreate.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261121174819_removedDateBorn.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121174819_removedDateBorn.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231126_postDate.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231126_postDate.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231226_postDate2.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121231226_postDate2.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261121234157_commentUpdate.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261121234157_commentUpdate.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261122163719_likesConstraint.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261122163719_likesConstraint.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261122194810_zkurvenejEFmiToNenamapoval.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261122194810_zkurvenejEFmiToNenamapoval.Designer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramShared/Migrations/20261123232639_fix.Designer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramShared/Migrations/20261123232639_fix.Designer.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -152,7 +120,8 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Launch Settings Profile.Pikogram: http.executor": "Debug",
+    ".NET Launch Settings Profile.PikagramApi: http.executor": "Run",
+    ".NET Launch Settings Profile.Pikogram: http.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
@@ -284,7 +253,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="už dokážu nahrát příspěvek" />
     <MESSAGE value="font" />
     <MESSAGE value="příspěvek + komentáře" />
     <MESSAGE value="update frontendu" />
@@ -309,7 +277,8 @@
     <MESSAGE value="fixes2" />
     <MESSAGE value="media service new extension" />
     <MESSAGE value="nové projekty" />
-    <option name="LAST_COMMIT_MESSAGE" value="nové projekty" />
+    <MESSAGE value="opraveny importy" />
+    <option name="LAST_COMMIT_MESSAGE" value="opraveny importy" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

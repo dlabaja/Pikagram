@@ -11,7 +11,6 @@ namespace PikagramApi.Controllers;
 
 [Authorize]
 [ApiController]
-[Route("api/posts")]
 public class PostsController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{postId:guid}/like")]

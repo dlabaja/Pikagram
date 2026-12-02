@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.Extensions.Configuration
+@* dependency injection přímo v razoru, najs *@
+@inject IConfiguration Configuration 
+
+<!DOCTYPE html>
 <html lang="cs">
 <head>
     <meta charset="utf-8"/>
@@ -38,6 +42,9 @@ Jsem rád že se v roce 2026 tohle používá už akorát na backend (kde je to 
 </div>
 <partial name="Components/_Footer"/>
 <script src="~/js/site.js" asp-append-version="true"></script>
+<script>
+    window.apiUrl = "@(Configuration["ApiUrl"] ?? "")";
+</script>
 @await RenderSectionAsync("Scripts", required: false)
 
 @* 
