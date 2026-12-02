@@ -2,16 +2,17 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
-using Pikagram.Utils;
+using PikagramShared;
+using PikagramShared.Enums;
+using PikagramShared.Models;
+using PikagramShared.Utils;
 
-namespace Pikagram.Controllers.Api;
+namespace PikagramApi.Controllers;
 
 [Authorize]
 [ApiController]
 [Route("api/posts")]
-public class ApiPostsController(AppDbContext db, UserManager<User> userManager) : Controller
+public class PostsController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{postId:guid}/like")]
     public async Task<IActionResult> Like(Guid postId)

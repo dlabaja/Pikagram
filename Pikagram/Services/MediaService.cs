@@ -1,4 +1,4 @@
-using Pikagram.Enums;
+using PikagramShared.Enums;
 using SixLabors.ImageSharp;
 
 namespace Pikagram.Services;

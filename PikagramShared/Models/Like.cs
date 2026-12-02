@@ -1,6 +1,6 @@
-using Pikagram.Enums;
+using PikagramShared.Enums;
 
-namespace Pikagram.Models;
+namespace PikagramShared.Models;
 
 public class Like
 {

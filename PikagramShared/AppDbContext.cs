@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Models;
+using PikagramShared.Models;
 
-namespace Pikagram;
+namespace PikagramShared;
 
 // 1:1 -> jeden záznam patří k právě jednomu záznamu a naopak
 // 1:N -> jeden záznam ukazuje na více jiných záznamů, každý z nich má jen jednoho rodiče

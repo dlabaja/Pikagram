@@ -1,4 +1,4 @@
-namespace Pikagram.Enums;
+namespace PikagramShared.Enums;
 
 public enum MediaType
 {

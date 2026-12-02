@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Pikagram.Models;
+namespace PikagramShared.Models;
 
 public class Message
 {

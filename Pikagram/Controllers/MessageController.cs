@@ -2,9 +2,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Models;
-using Pikagram.Utils;
 using Pikagram.ViewModels;
+using PikagramShared;
+using PikagramShared.Models;
+using PikagramShared.Utils;
 
 namespace Pikagram.Controllers;
 

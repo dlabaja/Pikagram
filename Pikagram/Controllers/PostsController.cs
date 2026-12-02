@@ -2,12 +2,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
 using Pikagram.Services;
-using Pikagram.Utils;
 using Pikagram.ViewModels;
-using static Pikagram.Utils.UrlUtils;
+using PikagramShared;
+using PikagramShared.Enums;
+using PikagramShared.Models;
+using PikagramShared.Utils;
+using static PikagramShared.Utils.UrlUtils;
 
 namespace Pikagram.Controllers;
 

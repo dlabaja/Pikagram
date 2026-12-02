@@ -1,12 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
-using Pikagram.Services;
-using Pikagram.Utils;
-using Pikagram.ViewModels;
 using Pikagram.ViewModels.ProfileViewModel;
+using PikagramShared;
+using PikagramShared.Enums;
+using PikagramShared.Models;
+using PikagramShared.Utils;
 
 namespace Pikagram.Controllers;
 

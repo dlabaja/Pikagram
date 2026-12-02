@@ -2,16 +2,17 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
-using Pikagram.Utils;
+using PikagramShared;
+using PikagramShared.Enums;
+using PikagramShared.Models;
+using PikagramShared.Utils;
 
-namespace Pikagram.Controllers.Api;
+namespace PikagramApi.Controllers;
 
 [Authorize]
 [ApiController]
 [Route("api/comments")]
-public class ApiCommentsController(AppDbContext db, UserManager<User> userManager) : Controller
+public class CommentsController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{commentId:guid}/delete")]
     public async Task<IActionResult> Delete(Guid commentId)

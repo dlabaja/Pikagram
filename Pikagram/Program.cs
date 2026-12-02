@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Pikagram;
-using Pikagram.Models;
 using Pikagram.Services;
+using PikagramShared;
+using PikagramShared.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

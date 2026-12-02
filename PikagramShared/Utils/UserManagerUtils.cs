@@ -2,7 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using static System.Guid;
 
-namespace Pikagram.Utils;
+namespace PikagramShared.Utils;
 
 public static class UserManagerUtils
 {

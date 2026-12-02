@@ -1,4 +1,4 @@
-namespace Pikagram.Utils;
+namespace PikagramShared.Utils;
 
 public static class UrlUtils
 {

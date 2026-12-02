@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Pikagram.Enums;
-using Pikagram.Models;
 using Pikagram.Services;
 using Pikagram.ViewModels.ProfileViewModel;
-using static Pikagram.Utils.UrlUtils;
+using PikagramShared;
+using PikagramShared.Enums;
+using PikagramShared.Models;
+using PikagramShared.Utils;
 
 namespace Pikagram.Controllers;
 
@@ -42,7 +43,7 @@ public class UserController(AppDbContext db, UserManager<User> userManager, Medi
             return LocalRedirect(GetProfileUrl());
         }
         
-        user.ChangeBackgroundSrc(WithRandomQueryParam(saveResult.Value.relpath));
+        user.ChangeBackgroundSrc(UrlUtils.WithRandomQueryParam(saveResult.Value.relpath));
         await db.SaveChangesAsync();
         return LocalRedirect(GetProfileUrl());
     }
@@ -76,7 +77,7 @@ public class UserController(AppDbContext db, UserManager<User> userManager, Medi
             return LocalRedirect(GetProfileUrl());
         }
         
-        user.ChangeAvatarSrc(WithRandomQueryParam(saveResult.Value.relpath));
+        user.ChangeAvatarSrc(UrlUtils.WithRandomQueryParam(saveResult.Value.relpath));
         await db.SaveChangesAsync();
         return LocalRedirect(GetProfileUrl());
     }

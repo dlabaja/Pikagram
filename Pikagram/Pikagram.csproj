@@ -25,4 +25,8 @@
     <Folder Include="wwwroot\media\posts\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PikagramShared\PikagramShared.csproj" />
+  </ItemGroup>
+
 </Project>

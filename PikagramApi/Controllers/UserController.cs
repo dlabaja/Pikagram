@@ -2,15 +2,16 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Models;
-using Pikagram.Utils;
+using PikagramShared;
+using PikagramShared.Models;
+using PikagramShared.Utils;
 
-namespace Pikagram.Controllers.Api;
+namespace PikagramApi.Controllers;
 
 [Authorize]
 [ApiController]
 [Route("api/users")]
-public class ApiUserController(AppDbContext db, UserManager<User> userManager) : Controller
+public class UserController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{requestedUserId:guid}/follow")]
     public async Task<IActionResult> Follow(Guid requestedUserId)
