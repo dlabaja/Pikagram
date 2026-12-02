@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pikagram", "Pikagram\Pikagram.csproj", "{5109B080-1B5D-42A5-8114-63AE4736A478}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramApi", "PikagramApi\PikagramApi.csproj", "{43D7860D-5299-4732-800C-27A9136D6B98}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramShared", "PikagramShared\PikagramShared.csproj", "{963E90FC-633F-4FB2-AD18-C97605050611}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{5109B080-1B5D-42A5-8114-63AE4736A478}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5109B080-1B5D-42A5-8114-63AE4736A478}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5109B080-1B5D-42A5-8114-63AE4736A478}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43D7860D-5299-4732-800C-27A9136D6B98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43D7860D-5299-4732-800C-27A9136D6B98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43D7860D-5299-4732-800C-27A9136D6B98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43D7860D-5299-4732-800C-27A9136D6B98}.Release|Any CPU.Build.0 = Release|Any CPU
+		{963E90FC-633F-4FB2-AD18-C97605050611}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{963E90FC-633F-4FB2-AD18-C97605050611}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{963E90FC-633F-4FB2-AD18-C97605050611}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{963E90FC-633F-4FB2-AD18-C97605050611}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
