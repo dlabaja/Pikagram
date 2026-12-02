@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramApi", "PikagramApi\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramShared", "PikagramShared\PikagramShared.csproj", "{963E90FC-633F-4FB2-AD18-C97605050611}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramDb", "PikagramDb\PikagramDb.csproj", "{E0C990D7-8F54-49D9-9911-EB42E773EDD0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{963E90FC-633F-4FB2-AD18-C97605050611}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{963E90FC-633F-4FB2-AD18-C97605050611}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{963E90FC-633F-4FB2-AD18-C97605050611}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0C990D7-8F54-49D9-9911-EB42E773EDD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0C990D7-8F54-49D9-9911-EB42E773EDD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0C990D7-8F54-49D9-9911-EB42E773EDD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0C990D7-8F54-49D9-9911-EB42E773EDD0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
