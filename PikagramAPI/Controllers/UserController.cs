@@ -1,105 +1,81 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Pikagram.Services;
+using Microsoft.EntityFrameworkCore;
+using Pikagram.Utils;
+using PikagramClasslib.Contracts;
 using PikagramClasslib.Models;
 
 namespace PikagramAPI.Controllers;
 
-[Authorize]
-[Route("user")]
-public class UserController(AppDbContext db, UserManager<User> userManager, MediaService mediaService) : Controller
+[ApiController]
+[Route("api/user")]
+public class UserController(AppDbContext db) : ControllerBase
 {
-    [HttpPost("change-background")]
-    public async Task<IActionResult> ChangeBackground(
-        [FromForm, Bind(Prefix = nameof(ProfileViewModel.BackgroundForm))] ChangeBackgroundViewModel model)
+    [HttpPut("change-background")]
+    public async Task<ActionResult> ChangeBackgroundAsync([FromBody] IUsersContract.ChangeBackgroundRequest request)
     {
-        if (!ModelState.IsValid)
-        {
-            return LocalRedirect(GetProfileUrl());
-        }
-        
-        var user = await userManager.GetUserAsync(User);
+        var user = await db.Users.FirstOrDefaultAsync(x => x.Id == request.UserId);
         if (user == null)
         {
-            return Unauthorized();
+            return NotFound();
         }
         
-        var saveResult = await mediaService.SaveMedia(model.Media, "backgrounds", user.Id.ToString());
-        if (!saveResult.HasValue)
-        {
-            ModelState.AddModelError(string.Empty, "Neplatné pozadí");
-            return LocalRedirect(GetProfileUrl());
-        }
-
-        if (saveResult.Value.type != MediaType.Image)
-        {
-            mediaService.RemoveMedia(saveResult.Value.relpath);
-            ModelState.AddModelError(string.Empty, "Neplatný formát obrázku");
-            return LocalRedirect(GetProfileUrl());
-        }
-        
-        user.ChangeBackgroundSrc(WithRandomQueryParam(saveResult.Value.relpath));
+        user.ChangeBackgroundSrc(UrlUtils.WithRandomQueryParam(request.Src));
         await db.SaveChangesAsync();
-        return LocalRedirect(GetProfileUrl());
+        return Ok();
     }
-
-    [HttpPost("change-avatar")]
-    public async Task<IActionResult> ChangeAvatar(
-        [FromForm, Bind(Prefix = nameof(ProfileViewModel.AvatarForm))] ChangeAvatarViewModel model)
+    
+    [HttpPut("change-avatar")]
+    public async Task<ActionResult> ChangeAvatarAsync([FromBody] IUsersContract.ChangeAvatarRequest request)
     {
-        if (!ModelState.IsValid)
-        {
-            return LocalRedirect(GetProfileUrl());
-        }
-        
-        var user = await userManager.GetUserAsync(User);
+        var user = await db.Users.FirstOrDefaultAsync(x => x.Id == request.UserId);
         if (user == null)
         {
-            return Unauthorized();
+            return NotFound();
         }
         
-        var saveResult = await mediaService.SaveMedia(model.Media, "avatars", user.Id.ToString());
-        if (!saveResult.HasValue)
-        {
-            ModelState.AddModelError(string.Empty, "Neplatná profilovka");
-            return LocalRedirect(GetProfileUrl());
-        }
-
-        if (saveResult.Value.type != MediaType.Image)
-        {
-            mediaService.RemoveMedia(saveResult.Value.relpath);
-            ModelState.AddModelError(string.Empty, "Neplatný formát obrázku");
-            return LocalRedirect(GetProfileUrl());
-        }
-        
-        user.ChangeAvatarSrc(WithRandomQueryParam(saveResult.Value.relpath));
+        user.ChangeAvatarSrc(UrlUtils.WithRandomQueryParam(request.Src));
         await db.SaveChangesAsync();
-        return LocalRedirect(GetProfileUrl());
+        return Ok();
     }
-
-    [HttpPost("change-bio")]
-    public async Task<IActionResult> ChangeBio(
-        [FromForm, Bind(Prefix = nameof(ProfileViewModel.BioForm))] ChangeBioViewModel model)
+    
+    [HttpPut("change-bio")]
+    public async Task<ActionResult> ChangeBioAsync([FromBody] IUsersContract.ChangeBioRequest request)
     {
-        if (!ModelState.IsValid)
-        {
-            return LocalRedirect(GetProfileUrl());
-        }
-        
-        var user = await userManager.GetUserAsync(User);
+        var user = await db.Users.FirstOrDefaultAsync(x => x.Id == request.UserId);
         if (user == null)
         {
-            return Unauthorized();
+            return NotFound();
         }
         
-        user.ChangeBio(model.Bio);
+        user.ChangeBio(UrlUtils.WithRandomQueryParam(request.Bio));
         await db.SaveChangesAsync();
-        return LocalRedirect(GetProfileUrl());
+        return Ok();
     }
 
-    private string GetProfileUrl()
+    [HttpGet("followers/{userId:guid}")]
+    public async Task<ActionResult<List<User>>> GetFollowersAsync(Guid userId)
     {
-        return $"/profile/{User.Identity?.Name ?? ""}";
+        var followers = await db.Followers
+            .Where(x => x.FollowingId == userId)
+            .ToListAsync();
+        return Ok(followers);
+    }
+    
+    [HttpGet("following/{userId:guid}")]
+    public async Task<ActionResult<List<User>>> GetFollowingAsync(Guid userId)
+    {
+        var followers = await db.Followers
+            .Where(x => x.FollowerId == userId)
+            .ToListAsync();
+        return Ok(followers);
+    }
+    
+    [HttpGet("likes/{userId:guid}")]
+    public async Task<ActionResult<List<Like>>> GetLikesAsync(Guid userId)
+    {
+        var likes = await db.Likes
+            .Where(x => x.UserId == userId)
+            .ToListAsync();
+        return Ok(likes);
     }
 }

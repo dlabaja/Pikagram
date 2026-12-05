@@ -4,23 +4,9 @@ namespace PikagramClasslib.Contracts;
 
 public interface IPostsContract
 {
-    public record GetPostRequest(Guid PostId);
-
-    public record AddPostRequest(Guid UserId, string Description, string Tags, MediaType MediaType, string MediaSrc);
+    public record CreatePostRequest(Guid PostId, Guid UserId, string Description, string Tags, MediaType MediaType, string MediaSrc);
     
-    public record EditPostRequest(Guid PostId, string? Description, string? Tags, MediaType? MediaType, string? MediaSrc);
+    public record EditPostRequest(string? Description, string? Tags, MediaType? MediaType, string? MediaSrc);
     
-    public record DeletePostRequest(Guid PostId);
-
-    public record GetNewestPostsRequest();
-
-    public record GetUserPostsRequest(Guid UserId);
-
-    public record GetLikedPostsRequest(Guid UserId);
-
-    public record GetFollowedUserPostsRequest(Guid UserId);
-
-    public record CreateCommentRequest(Guid PostId, Guid UserId, string Content);
-    
-    
+    public record CreateCommentRequest(Guid UserId, string Content);
 }
