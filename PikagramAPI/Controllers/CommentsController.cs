@@ -1,73 +1,58 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
-using Pikagram.Utils;
+using PikagramClasslib.Contracts;
+using PikagramClasslib.Enums;
+using PikagramClasslib.Models;
 
-namespace Pikagram.Controllers.Api;
+namespace PikagramAPI.Controllers;
 
-[Authorize]
 [ApiController]
 [Route("api/comments")]
-public class CommentsController(AppDbContext db, UserManager<User> userManager) : Controller
+public class CommentsController(AppDbContext db) : ControllerBase
 {
-    [HttpPost("{commentId:guid}/delete")]
-    public async Task<IActionResult> Delete(Guid commentId)
+    [Authorize]
+    [HttpPost("create/{postId:guid}")]
+    public async Task<ActionResult<Guid>> CreateCommentAsync(Guid postId, [FromBody] ICommentContract.CreateCommentRequest request)
     {
-        var userId = userManager.GetUserGuid(User);
-        if (!userId.HasValue)
-        {
-            return Unauthorized();
-        }
-        
-        var rowsDeleted = await db.Comments
-            .Where(x => x.Id == commentId && x.AuthorId == userId)
+        var comment = new Comment(request.UserId, postId, request.Content, DateTime.UtcNow);
+        db.Comments.Add(comment);
+        await db.SaveChangesAsync();
+        return Ok(comment.Id);
+    }
+
+    [Authorize]
+    [HttpPost("like/{commentId:guid}")]
+    public async Task<ActionResult> LikeCommentAsync(Guid commentId, [FromBody] ICommentContract.LikeCommentRequest request)
+    {
+        var like = new Like(request.UserId, commentId, LikedType.Comment);
+        db.Likes.Add(like);
+        await db.SaveChangesAsync();
+        return Ok();
+    }
+    
+    [Authorize]
+    [HttpPost("unlike/{commentId:guid}")]
+    public async Task<ActionResult> UnlikeCommentAsync(Guid commentId, [FromBody] ICommentContract.LikeCommentRequest request)
+    {
+        var rowsDeleted = await db.Likes
+            .Where(x => x.LikedId == commentId && x.UserId == request.UserId && x.LikedType == LikedType.Comment)
             .ExecuteDeleteAsync();
 
         if (rowsDeleted == 0)
         {
-            return NotFound("Komentář žádný tvůj like nemá");
+            return NotFound();
         }
 
         return Ok();
     }
-
-    [HttpPost("{commentId:guid}/like")]
-    public async Task<IActionResult> Like(Guid commentId)
+    
+    [Authorize]
+    [HttpDelete("delete/{commentId:guid}")]
+    public async Task<ActionResult> DeleteCommentAsync(Guid commentId, [FromBody] ICommentContract.LikeCommentRequest request)
     {
-        var userId = userManager.GetUserGuid(User);
-        if (!userId.HasValue)
-        {
-            return Unauthorized();
-        }
-
-        db.Likes.Add(new Like(userId.Value, commentId, LikedType.Comment));
-
-        try
-        {
-            await db.SaveChangesAsync();
-        }
-        catch (DbUpdateException)
-        {
-            return Conflict("Na komentáři už like je");
-        }
-
-        return Ok();
-    }
-
-    [HttpPost("{commentId:guid}/unlike")]
-    public async Task<IActionResult> Unlike(Guid commentId)
-    {
-        var userId = userManager.GetUserGuid(User);
-        if (!userId.HasValue)
-        {
-            return Unauthorized();
-        }
-
-        var rowsDeleted = await db.Likes
-            .Where(x => x.LikedId == commentId && x.UserId == userId && x.LikedType == LikedType.Comment)
+        var rowsDeleted = await db.Comments
+            .Where(x => x.Id == commentId && x.AuthorId == request.UserId)
             .ExecuteDeleteAsync();
 
         if (rowsDeleted == 0)

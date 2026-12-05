@@ -112,14 +112,4 @@ public class PostsController(AppDbContext db) : ControllerBase
             .ToListAsync();
         return Ok(posts);
     }
-
-    [Authorize]
-    [HttpPost("comment/{postId:guid}")]
-    public async Task<ActionResult<Guid>> CreateCommentRequest(Guid postId, [FromBody] IPostsContract.CreateCommentRequest request)
-    {
-        var comment = new Comment(request.UserId, postId, request.Content, DateTime.UtcNow);
-        db.Comments.Add(comment);
-        await db.SaveChangesAsync();
-        return Ok(comment.Id);
-    }
 }

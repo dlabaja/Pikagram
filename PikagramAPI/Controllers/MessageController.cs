@@ -1,66 +1,33 @@
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Models;
-using Pikagram.Utils;
-using Pikagram.ViewModels;
+using PikagramClasslib.Contracts;
+using PikagramClasslib.Models;
 
-namespace Pikagram.Controllers;
+namespace PikagramAPI.Controllers;
 
-[Authorize]
-[Route("message")]
-public class MessageController(AppDbContext db, UserManager<User> userManager) : Controller
+[Route("api/message")]
+public class MessageController(AppDbContext db) : ControllerBase
 {
     [HttpGet("{receiverId:guid}")]
-    public async Task<IActionResult> MessagePage(Guid receiverId)
+    public async Task<ActionResult<List<Message>>> GetMessagesAsync(Guid receiverId, [FromBody] IMessageContract.GetMessagesRequest request)
     {
-        var senderId = userManager.GetUserGuid(User);
-        if (!senderId.HasValue)
-        {
-            return Unauthorized();
-        }
-
-        var receiver = await db.Users
-            .Where(x => x.Id == receiverId)
-            .FirstOrDefaultAsync();
-
-        if (receiver == null)
-        {
-            return BadRequest("Uživatel nenalezen");
-        }
-
         var messages = await db.Messages
             .Include(x => x.Receiver)
             .Include(x => x.Sender)
             .Where(x =>
-                (x.SenderId == senderId && x.ReceiverId == receiverId) ||
-                (x.SenderId == receiverId && x.ReceiverId == senderId))
+                (x.SenderId == request.SenderId && x.ReceiverId == receiverId) ||
+                (x.SenderId == receiverId && x.ReceiverId == request.SenderId))
             .OrderByDescending(x => x.DateSent)
             .ToListAsync();
-
-        ViewBag.Receiver = receiver;
-        ViewBag.Messages = messages;
-        return View("MessagePage");
+        return Ok(messages);
     }
     
-    [HttpPost("{receiverId:guid}/send")]
-    public async Task<IActionResult> Send(Guid receiverId, SendMessageViewModel model)
+    [HttpPost("send/{receiverId:guid}")]
+    public async Task<ActionResult> SendMessageAsync(Guid receiverId, [FromBody] IMessageContract.SendMessageRequest request)
     {
-        var senderId = userManager.GetUserGuid(User);
-        if (!senderId.HasValue)
-        {
-            return Unauthorized();
-        }
-
-        var message = new Message(senderId.Value, receiverId, model.Message);
+        var message = new Message(request.SenderId, receiverId, request.Content);
         db.Messages.Add(message);
         await db.SaveChangesAsync();
-        return LocalRedirect(GetMessageUrl(receiverId));
-    }
-    
-    private string GetMessageUrl(Guid receiverId)
-    {
-        return $"/message/{receiverId}";
+        return Ok();
     }
 }

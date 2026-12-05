@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Pikagram.Utils;
@@ -10,6 +11,7 @@ namespace PikagramAPI.Controllers;
 [Route("api/user")]
 public class UserController(AppDbContext db) : ControllerBase
 {
+    [Authorize]
     [HttpPut("change-background")]
     public async Task<ActionResult> ChangeBackgroundAsync([FromBody] IUsersContract.ChangeBackgroundRequest request)
     {
@@ -24,6 +26,7 @@ public class UserController(AppDbContext db) : ControllerBase
         return Ok();
     }
     
+    [Authorize]
     [HttpPut("change-avatar")]
     public async Task<ActionResult> ChangeAvatarAsync([FromBody] IUsersContract.ChangeAvatarRequest request)
     {
@@ -38,6 +41,7 @@ public class UserController(AppDbContext db) : ControllerBase
         return Ok();
     }
     
+    [Authorize]
     [HttpPut("change-bio")]
     public async Task<ActionResult> ChangeBioAsync([FromBody] IUsersContract.ChangeBioRequest request)
     {
@@ -77,5 +81,67 @@ public class UserController(AppDbContext db) : ControllerBase
             .Where(x => x.UserId == userId)
             .ToListAsync();
         return Ok(likes);
+    }
+
+    [HttpGet("user/{username}")]
+    public async Task<ActionResult<User>> GetUserDataAsync(string username)
+    {
+        var user = await db.Users
+            .Include(user => user.Posts)
+            .Include(user => user.Likes)
+            .Include(user => user.Comments)
+            .Include(user => user.Followers)
+            .Include(user => user.Following)
+            .FirstOrDefaultAsync(x => x.UserName == username.ToLower());
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(user);
+    }
+
+    [HttpGet("search/{usernameStart}")]
+    public async Task<ActionResult<List<User>>> GetUsersAsync(string usernameStart)
+    {
+        var users = await db.Users
+            .Where(x => x.UserName != null && x.UserName.StartsWith(usernameStart))
+            .ToListAsync();
+        return Ok(users);
+    }
+    
+    [Authorize]
+    [HttpPost("follow/{followedUserId:guid}")]
+    public async Task<IActionResult> FollowAsync(Guid followedUserId, [FromBody] IUsersContract.FollowRequest request)
+    {
+        if (followedUserId == request.UserId)
+        {
+            return BadRequest("Nemůžeš sledovat sám sebe");
+        }
+        
+        db.Followers.Add(new Follower(request.UserId, followedUserId));
+        await db.SaveChangesAsync();
+        return Ok();
+    }
+    
+    [Authorize]
+    [HttpPost("unfollow/{unfollowedUserId:guid}")]
+    public async Task<IActionResult> UnfollowAsync(Guid unfollowedUserId, [FromBody] IUsersContract.FollowRequest request)
+    {
+        if (unfollowedUserId == request.UserId)
+        {
+            return BadRequest("Nemůžeš nesledovat sám sebe");
+        }
+        
+        var rowsDeleted = await db.Followers
+            .Where(x => x.FollowerId == request.UserId && x.FollowingId == unfollowedUserId)
+            .ExecuteDeleteAsync();
+
+        if (rowsDeleted == 0)
+        {
+            return NotFound();
+        }
+        
+        return Ok();
     }
 }
