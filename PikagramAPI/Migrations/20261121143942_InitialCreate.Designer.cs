@@ -4,15 +4,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Pikagram;
+using PikagramAPI;
 
 #nullable disable
 
 namespace Pikagram.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261121174819_removedDateBorn")]
-    partial class removedDateBorn
+    [Migration("20261121143942_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -309,6 +309,9 @@ namespace Pikagram.Migrations
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DateBorn")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")

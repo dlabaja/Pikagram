@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using Pikagram.Enums;
+using PikagramClasslib.Enums;
 
-namespace Pikagram.Models;
+namespace PikagramClasslib.Models;
 
 public class Post
 {

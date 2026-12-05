@@ -4,15 +4,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Pikagram;
+using PikagramAPI;
 
 #nullable disable
 
 namespace Pikagram.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261121231226_postDate2")]
-    partial class postDate2
+    [Migration("20261121174819_removedDateBorn")]
+    partial class removedDateBorn
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

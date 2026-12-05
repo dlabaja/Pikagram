@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
-namespace Pikagram.Models;
+namespace PikagramClasslib.Models;
 
 public class User : IdentityUser<Guid>
 {

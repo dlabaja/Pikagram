@@ -1,4 +1,4 @@
-namespace Pikagram.Models;
+namespace PikagramClasslib.Models;
 
 public class Follower
 {

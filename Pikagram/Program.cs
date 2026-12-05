@@ -1,21 +1,13 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Pikagram;
-using Pikagram.Models;
 using Pikagram.Services;
+using PikagramAPI;
+using PikagramClasslib.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // nejsem si jistej jestli to něco změnilo, pořád musím refreshovat stránku
 // ale už to nechce tak často restart, tak asi jo
 builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
-
-// init DbContextu
-builder.Services.AddDbContext<AppDbContext>(options =>
-{
-    // Connection String mám v appsettings.json
-    options.UseLazyLoadingProxies().UseSqlite(builder.Configuration.GetConnectionString("MainDb"));
-});
 
 builder.Services.AddRouting(options =>
 {

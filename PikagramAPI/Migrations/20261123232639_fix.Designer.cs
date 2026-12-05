@@ -4,15 +4,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Pikagram;
+using PikagramAPI;
 
 #nullable disable
 
 namespace Pikagram.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261121231126_postDate")]
-    partial class postDate
+    [Migration("20261123232639_fix")]
+    partial class fix
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -162,13 +162,7 @@ namespace Pikagram.Migrations
                     b.Property<DateTime>("DatePublished")
                         .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsEdited")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<Guid?>("ParentId")
-                        .HasColumnType("TEXT");
-
-                    b.Property<Guid?>("PostId")
+                    b.Property<Guid>("PostId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Text")
@@ -179,8 +173,6 @@ namespace Pikagram.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AuthorId");
-
-                    b.HasIndex("ParentId");
 
                     b.HasIndex("PostId");
 
@@ -214,8 +206,6 @@ namespace Pikagram.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("UserId", "LikedId", "LikedType");
-
-                    b.HasIndex("LikedId");
 
                     b.ToTable("Likes");
                 });
@@ -256,6 +246,9 @@ namespace Pikagram.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<Guid>("AuthorId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DatePublished")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("MediaSrc")
@@ -432,17 +425,15 @@ namespace Pikagram.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Pikagram.Models.Comment", "Parent")
-                        .WithMany()
-                        .HasForeignKey("ParentId");
-
-                    b.HasOne("Pikagram.Models.Post", null)
+                    b.HasOne("Pikagram.Models.Post", "Post")
                         .WithMany("Comments")
-                        .HasForeignKey("PostId");
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Author");
 
-                    b.Navigation("Parent");
+                    b.Navigation("Post");
                 });
 
             modelBuilder.Entity("Pikagram.Models.Follower", b =>
@@ -466,18 +457,6 @@ namespace Pikagram.Migrations
 
             modelBuilder.Entity("Pikagram.Models.Like", b =>
                 {
-                    b.HasOne("Pikagram.Models.Comment", null)
-                        .WithMany("Likes")
-                        .HasForeignKey("LikedId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Pikagram.Models.Post", null)
-                        .WithMany("Likes")
-                        .HasForeignKey("LikedId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Pikagram.Models.User", "User")
                         .WithMany("Likes")
                         .HasForeignKey("UserId")
@@ -517,16 +496,9 @@ namespace Pikagram.Migrations
                     b.Navigation("Author");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Comment", b =>
-                {
-                    b.Navigation("Likes");
-                });
-
             modelBuilder.Entity("Pikagram.Models.Post", b =>
                 {
                     b.Navigation("Comments");
-
-                    b.Navigation("Likes");
                 });
 
             modelBuilder.Entity("Pikagram.Models.User", b =>

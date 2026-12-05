@@ -1,4 +1,4 @@
-namespace Pikagram.Enums;
+namespace PikagramClasslib.Enums;
 
 public enum LikedType
 {

@@ -1,0 +1,6 @@
+@PikagramAPI_HostAddress = http://localhost:5161
+
+GET {{PikagramAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
