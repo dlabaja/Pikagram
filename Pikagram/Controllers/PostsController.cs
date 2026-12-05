@@ -7,12 +7,14 @@ using Pikagram.Models;
 using Pikagram.Services;
 using Pikagram.Utils;
 using Pikagram.ViewModels;
+using PikagramClasslib.Enums;
+using PikagramClasslib.Models;
 using static Pikagram.Utils.UrlUtils;
 
 namespace Pikagram.Controllers;
 
 [Route("posts")]
-public class PostsController(AppDbContext db, UserManager<User> userManager, MediaService mediaService) : Controller
+public class PostsController(UserManager<User> userManager, MediaService mediaService) : Controller
 {
     public record CreateCommentRequest(string Content);
     

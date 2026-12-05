@@ -1,13 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
-using PikagramAPI;
+using PikagramClasslib.Enums;
+using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
-public class HomeController(AppDbContext db, UserManager<User> userManager) : Controller
+public class HomeController(UserManager<User> userManager) : Controller
 {
     public async Task<IActionResult> Index(int tab = 1)
     {

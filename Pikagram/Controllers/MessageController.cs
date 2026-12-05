@@ -1,16 +1,15 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Pikagram.Models;
 using Pikagram.Utils;
 using Pikagram.ViewModels;
+using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
 [Authorize]
 [Route("message")]
-public class MessageController(AppDbContext db, UserManager<User> userManager) : Controller
+public class MessageController(UserManager<User> userManager) : Controller
 {
     [HttpGet("{receiverId:guid}")]
     public async Task<IActionResult> MessagePage(Guid receiverId)

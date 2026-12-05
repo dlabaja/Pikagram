@@ -11,7 +11,7 @@ namespace Pikagram.Controllers.Api;
 [Authorize]
 [ApiController]
 [Route("api/comments")]
-public class ApiCommentsController(AppDbContext db, UserManager<User> userManager) : Controller
+public class CommentsController(AppDbContext db, UserManager<User> userManager) : Controller
 {
     [HttpPost("{commentId:guid}/delete")]
     public async Task<IActionResult> Delete(Guid commentId)

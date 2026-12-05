@@ -2,10 +2,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Pikagram.Models;
 using Pikagram.ViewModels;
+using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
-public class SearchController(AppDbContext db, UserManager<User> userManager) : Controller
+public class SearchController(UserManager<User> userManager) : Controller
 {
     public IActionResult Index()
     {

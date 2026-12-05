@@ -8,6 +8,7 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+      <PackageReference Include="Refit" Version="17.1.0" />
     </ItemGroup>
 
 </Project>

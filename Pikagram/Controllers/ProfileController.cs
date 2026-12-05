@@ -7,11 +7,13 @@ using Pikagram.Services;
 using Pikagram.Utils;
 using Pikagram.ViewModels;
 using Pikagram.ViewModels.ProfileViewModel;
+using PikagramClasslib.Enums;
+using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
 [Route("profile")]
-public class ProfileController(AppDbContext db, UserManager<User> userManager) : Controller
+public class ProfileController(UserManager<User> userManager) : Controller
 {
     [HttpGet("{username}")]
     public async Task<IActionResult> ProfilePage(string? username, int tab = 1)

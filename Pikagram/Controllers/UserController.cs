@@ -5,13 +5,14 @@ using Pikagram.Enums;
 using Pikagram.Models;
 using Pikagram.Services;
 using Pikagram.ViewModels.ProfileViewModel;
+using PikagramClasslib.Models;
 using static Pikagram.Utils.UrlUtils;
 
 namespace Pikagram.Controllers;
 
 [Authorize]
 [Route("user")]
-public class UserController(AppDbContext db, UserManager<User> userManager, MediaService mediaService) : Controller
+public class UserController(UserManager<User> userManager, MediaService mediaService) : Controller
 {
     [HttpPost("change-background")]
     public async Task<IActionResult> ChangeBackground(
