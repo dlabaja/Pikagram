@@ -7,4 +7,6 @@ public interface IUsersContract
     public record ChangeAvatarRequest(Guid UserId, string Src);
 
     public record ChangeBioRequest(Guid UserId, string Bio);
+
+    public record FollowRequest(Guid UserId);
 }

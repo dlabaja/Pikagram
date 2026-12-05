@@ -2,7 +2,7 @@ namespace PikagramClasslib.Contracts;
 
 public interface IMessageContract
 {
-    public record GetMessagesRequest(Guid SenderId, Guid ReceiverId);
+    public record GetMessagesRequest(Guid SenderId);
 
-    public record SendMessageRequest(Guid SenderId, Guid ReceiverId, string Content);
+    public record SendMessageRequest(Guid SenderId, string Content);
 }
