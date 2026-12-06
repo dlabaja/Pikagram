@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="File.TypeChecker" Version="4.4.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
@@ -15,10 +16,25 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\PikagramClasslib\PikagramClasslib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\assets\error.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\edit.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\home.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\like-filled.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\like.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\profile.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\publish.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\remove.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\icons\search.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\assets\logo.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
   </ItemGroup>
 
 </Project>

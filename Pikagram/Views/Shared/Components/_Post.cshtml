@@ -13,16 +13,17 @@
     <div class="post__media-container">
         @if (Model.post.MediaType == MediaType.Image)
         {
-            <img src="@Model.post.MediaSrc" alt="post" class="post__media"/>
+            <img src="@MediaUrlService.Url(Model.post.MediaSrc)" alt="post" class="post__media"/>
         }
         else
         {
-            <video src="@Model.post.MediaSrc" class="post__media" controls></video>
+            <video src="@MediaUrlService.Url(Model.post.MediaSrc)" class="post__media" controls></video>
         }
         <div class="post__interaction" style="@(Model.post.MediaType == MediaType.Video ? "padding-bottom: 40px" : "")">
             @if (user != null)
             {
-                <button id="like-@Model.post.Id" value="@isLiked.ToString().ToLower()" onclick="onToggleLikePost('like-@Model.post.Id', '@Model.post.Id', '@Model.post.AuthorId')">
+                <button id="like-@Model.post.Id" value="@isLiked.ToString().ToLower()"
+                        onclick="onToggleLikePost('like-@Model.post.Id', '@Model.post.Id', '@Model.post.AuthorId')">
                     <img src="@initLikeSrc" class="post__interaction-img"/>
                 </button>
             }
@@ -43,7 +44,7 @@
     </div>
     <div class="post__content">
         <div class="post__author">
-            <img src="@Model.post.Author.AvatarSrc" class="post__avatar"/>
+            <img src="@MediaUrlService.Url(Model.post.Author.AvatarSrc)" class="post__avatar"/>
             <a asp-controller="Profile" asp-action="@Model.post.Author.UserName">
                 <p>@@@Model.post.Author.UserName</p>
             </a>

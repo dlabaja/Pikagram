@@ -1,7 +1,7 @@
 using PikagramClasslib.Enums;
 using SixLabors.ImageSharp;
 
-namespace Pikagram.Services;
+namespace PikagramAPI.Services;
 
 public class MediaService
 {

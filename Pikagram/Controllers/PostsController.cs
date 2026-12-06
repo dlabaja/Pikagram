@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Pikagram.Services;
 using Pikagram.Utils;
 using Pikagram.ViewModels;
+using PikagramAPI.Services;
 using PikagramClasslib.Contracts;
 using PikagramClasslib.Enums;
 using PikagramClasslib.Models;

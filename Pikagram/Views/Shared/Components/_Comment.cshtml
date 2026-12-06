@@ -11,7 +11,7 @@
 <div class="comment_container">
     <div class="comment__header">
         <div class="comment__author">
-            <img src="@Model.comment.Author.AvatarSrc" class="comment__avatar"/>
+            <img src="@MediaUrlService.Url(Model.comment.Author.AvatarSrc)" class="comment__avatar"/>
             <a asp-controller="Profile" asp-action="@Model.comment.Author.UserName">
                 <p>@@@Model.comment.Author.UserName</p>
             </a>

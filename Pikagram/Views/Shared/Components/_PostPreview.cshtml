@@ -12,7 +12,7 @@
     <a href="/posts/@Model.post.Id" class="post__media-container">
     @if (Model.post.MediaType == MediaType.Image)
     {
-        <img src="@Model.post.MediaSrc" alt="post" class="post__media"/>
+        <img src="@MediaUrlService.Url(Model.post.MediaSrc)" alt="post" class="post__media"/>
     }
     else
     {

@@ -8,10 +8,7 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Services\" />
+      <PackageReference Include="Refit.HttpClientFactory" Version="17.1.0" />
     </ItemGroup>
 
     <ItemGroup>

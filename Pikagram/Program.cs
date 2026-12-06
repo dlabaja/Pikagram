@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Services;
 using PikagramAPI;
 using PikagramClasslib.Models;
+using PikagramClasslib.Services;
 using PikagramClasslib.Services.Api;
 using Refit;
 
@@ -49,10 +49,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/";
 });
 
-// moje vlastní service na správu médií
-builder.Services.AddScoped<MediaService>();
-
 var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? throw new Exception("Chybí ti Api url");
+builder.Services.AddScoped<MediaUrlService>(x => new MediaUrlService(apiBaseUrl));
 
 AddApiService<IMessageApi>();
 AddApiService<ICommentsApi>();
@@ -82,9 +80,6 @@ foreach (var folder in mediaFolders)
 
 // error handling stránka
 app.UseStatusCodePagesWithReExecute("/error/{0}");
-
-// posílá média přidaný za běhu
-app.UseStaticFiles();
 
 app.UseRouting();
 
