@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramClasslib", "Pikagra
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PikagramAPI", "PikagramAPI\PikagramAPI.csproj", "{5DA6DEE7-EDF7-4C25-A1CE-7AD70069E16D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blazorgram", "Blazorgram\Blazorgram.csproj", "{88726FA5-C31A-4EEA-B048-00A719371708}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{5DA6DEE7-EDF7-4C25-A1CE-7AD70069E16D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5DA6DEE7-EDF7-4C25-A1CE-7AD70069E16D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5DA6DEE7-EDF7-4C25-A1CE-7AD70069E16D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88726FA5-C31A-4EEA-B048-00A719371708}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88726FA5-C31A-4EEA-B048-00A719371708}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88726FA5-C31A-4EEA-B048-00A719371708}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88726FA5-C31A-4EEA-B048-00A719371708}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
