@@ -4,6 +4,7 @@
     ViewData["Title"] = ViewBag.User.UserName;
 
     User user = ViewBag.User;
+    User me = ViewBag.Me;
     int followerCount = ViewBag.FollowerCount;
     int followingCount = ViewBag.FollowingCount;
     bool isFollowing = ViewBag.IsFollowing;
@@ -49,7 +50,7 @@
                         <button
                             id="follow-@user.Id"
                             value="@isFollowing.ToString().ToLower()"
-                            onclick="onToggleFollow('@user.Id', 'follow-@user.Id')">
+                            onclick="onToggleFollow('@user.Id', 'follow-@user.Id', '@me.Id')">
                             @followText
                         </button>
                     }

@@ -69,7 +69,8 @@ public class ProfileController(UserManager<User> userManager, IUserApi userApi, 
         }
         
         ViewBag.Username = username;
-        ViewBag.UserFollowing = user.Following.Select(x => x.FollowingId).ToList(); 
+        ViewBag.UserFollowing = user.Following.Select(x => x.FollowingId).ToList();
+        ViewBag.Me = user;
         return View("Followers");
     }
     

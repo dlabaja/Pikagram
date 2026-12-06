@@ -4,7 +4,6 @@
     var isMe = User.Identity?.Name == Model.user.UserName;
     var isFollowing = Model.following.Contains(Model.user.Id);
     var followText = isFollowing ? "Přestat sledovat" : "Sledovat";
-
 }
 
 <div class="user__container">
@@ -15,13 +14,7 @@
     @if (!isMe && User.Identity?.Name != null)
     {
         <div>
-            <button
-                id="follow-@Model.user.Id"
-                value="@isFollowing.ToString().ToLower()"
-                onclick="onToggleFollow('@Model.user.Id', 'follow-@Model.user.Id')"
-            >
-                @followText
-            </button>
+            Tady mělo být follow button
         </div>
     }
 </div>

@@ -22,7 +22,7 @@
         <div class="post__interaction" style="@(Model.post.MediaType == MediaType.Video ? "padding-bottom: 40px" : "")">
             @if (user != null)
             {
-                <button id="like-@Model.post.Id" value="@isLiked.ToString().ToLower()" onclick="onToggleLikePost('like-@Model.post.Id', '@Model.post.Id')">
+                <button id="like-@Model.post.Id" value="@isLiked.ToString().ToLower()" onclick="onToggleLikePost('like-@Model.post.Id', '@Model.post.Id', '@Model.post.AuthorId')">
                     <img src="@initLikeSrc" class="post__interaction-img"/>
                 </button>
             }

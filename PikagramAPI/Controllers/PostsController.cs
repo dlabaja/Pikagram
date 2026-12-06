@@ -54,7 +54,7 @@ public class PostsController(AppDbContext db) : ControllerBase
     public async Task<ActionResult> DeletePostAsync(Guid postId)
     {
         var rowsDeleted = await db.Posts
-            .Where(x => x.Id == postId && x.AuthorId == postId)
+            .Where(x => x.Id == postId)
             .ExecuteDeleteAsync();
         if (rowsDeleted == 0)
         {

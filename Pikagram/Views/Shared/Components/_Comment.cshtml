@@ -23,14 +23,14 @@
                     <button
                         id="comment-like-@Model.comment.Id"
                         value="@isLiked.ToString().ToLower()"
-                        onclick="onToggleLikeComment('comment-like-@Model.comment.Id', '@Model.comment.Id')"
+                        onclick="onToggleLikeComment('comment-like-@Model.comment.Id', '@Model.comment.Id', '@Model.comment.AuthorId')"
                     >
                         <img src="@initLikeSrc" class="comment__interaction-img"/>
                     </button>
                 }
                 @if (Model.comment.Author.UserName == User.Identity?.Name)
                 {
-                    <button onclick="postAndRefresh('/api/comments/@Model.comment.Id/delete/')">
+                    <button onclick="deleteComment('@Model.comment.Id', '@Model.comment.AuthorId')">
                         <img src="/assets/icons/remove.png" class="comment__interaction-img"/>
                     </button>
                 }

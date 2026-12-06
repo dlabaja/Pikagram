@@ -23,7 +23,7 @@
         @if (user != null)
         {
             <button id="like-@Model.post.Id" value="@isLiked.ToString().ToLower()"
-                    onclick="onToggleLikePost('like-@Model.post.Id', '@Model.post.Id')">
+                    onclick="onToggleLikePost('like-@Model.post.Id', '@Model.post.Id', '@Model.post.AuthorId')">
                 <img src="@initLikeSrc" class="post__interaction-img"/>
             </button>
         }
