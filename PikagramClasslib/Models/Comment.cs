@@ -4,14 +4,14 @@ namespace PikagramClasslib.Models;
 
 public class Comment
 {
-    public Guid Id { get; private set; } = Guid.CreateVersion7(); // obsahuje čas
-    public Guid AuthorId { get; private set; }
-    public Guid PostId { get; private set; }
+    public Guid Id { get; set; } = Guid.CreateVersion7(); // obsahuje čas
+    public Guid AuthorId { get; set; }
+    public Guid PostId { get; set; }
     [MaxLength(250)] 
-    public string Text { get; private set; } = string.Empty;
-    public DateTime DatePublished { get; private set; } = DateTime.UtcNow; // nebude bordel v časových zónách
-    public virtual User Author { get; private set; }
-    public virtual Post Post { get; private set; }
+    public string Text { get; set; } = string.Empty;
+    public DateTime DatePublished { get; set; } = DateTime.UtcNow; // nebude bordel v časových zónách
+    public virtual User Author { get; set; }
+    public virtual Post Post { get; set; }
 
     public Comment()
     {

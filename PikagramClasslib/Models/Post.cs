@@ -5,18 +5,18 @@ namespace PikagramClasslib.Models;
 
 public class Post
 {
-    public Guid Id { get; private set; } = Guid.CreateVersion7();
-    public Guid AuthorId { get; private set; }
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public Guid AuthorId { get; set; }
     [MaxLength(250)]
-    public string Text { get; private set; } = string.Empty;
+    public string Text { get; set; } = string.Empty;
     [MaxLength(250)]
-    public string Tags { get; private set; } = string.Empty;
+    public string Tags { get; set; } = string.Empty;
     [MaxLength(250)] 
-    public string MediaSrc { get; private set; } = string.Empty;
-    public MediaType MediaType { get; private set; }
-    public DateTime DatePublished { get; private set; } = DateTime.UtcNow;
-    public virtual User Author { get; private set; }
-    public virtual List<Comment> Comments { get; private set; } = [];
+    public string MediaSrc { get; set; } = string.Empty;
+    public MediaType MediaType { get; set; }
+    public DateTime DatePublished { get; set; } = DateTime.UtcNow;
+    public virtual User Author { get; set; }
+    public virtual List<Comment> Comments { get; set; } = [];
 
     public Post()
     {

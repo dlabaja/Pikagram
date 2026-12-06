@@ -4,10 +4,10 @@ namespace PikagramClasslib.Models;
 
 public class Like
 {
-    public Guid UserId { get; private set; }
-    public Guid LikedId { get; private set; }
-    public LikedType LikedType { get; private set; }
-    public virtual User User { get; private set; }
+    public Guid UserId { get; set; }
+    public Guid LikedId { get; set; }
+    public LikedType LikedType { get; set; }
+    public virtual User User { get; set; }
 
     public Like()
     {

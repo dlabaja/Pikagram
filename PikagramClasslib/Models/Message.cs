@@ -4,14 +4,14 @@ namespace PikagramClasslib.Models;
 
 public class Message
 {
-    public Guid Id { get; private set; } = Guid.CreateVersion7();
-    public Guid SenderId { get; private set; }
-    public Guid ReceiverId { get; private set; }
-    public DateTime DateSent { get; private set; } = DateTime.UtcNow;
+    public Guid Id { get; set; } = Guid.CreateVersion7();
+    public Guid SenderId { get; set; }
+    public Guid ReceiverId { get; set; }
+    public DateTime DateSent { get; set; } = DateTime.UtcNow;
     [MaxLength(250)] 
-    public string Text { get; private set; } = string.Empty;
-    public virtual User Sender { get; private set; }
-    public virtual User Receiver { get; private set; }
+    public string Text { get; set; } = string.Empty;
+    public virtual User Sender { get; set; }
+    public virtual User Receiver { get; set; }
 
     public Message()
     {

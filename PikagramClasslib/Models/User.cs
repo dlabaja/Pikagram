@@ -14,18 +14,16 @@ public class User : IdentityUser<Guid>
     [MaxLength(50)]
     public string LastName { get; init; }  = string.Empty;
     [MaxLength(250)]
-    public string Bio { get; private set; } = string.Empty;
+    public string Bio { get; set; } = string.Empty;
     [MaxLength(250)]
-    [JsonInclude]
-    public string AvatarSrc { get; private set; } = DefaultAvatarSrc;
+    public string AvatarSrc { get; set; } = DefaultAvatarSrc;
     [MaxLength(250)]
-    [JsonInclude]
-    public string BackgroundSrc { get; private set; } = DefaultBackgroundSrc;
-    public virtual List<Like> Likes { get; private set; } = [];
-    public virtual List<Post> Posts { get; private set; } = [];
-    public virtual List<Follower> Followers { get; private set; } = [];
-    public virtual List<Follower> Following { get; private set; } = [];
-    public virtual List<Comment> Comments { get; private set; } = [];
+    public string BackgroundSrc { get; set; } = DefaultBackgroundSrc;
+    public virtual List<Like> Likes { get; set; } = [];
+    public virtual List<Post> Posts { get; set; } = [];
+    public virtual List<Follower> Followers { get; set; } = [];
+    public virtual List<Follower> Following { get; set; } = [];
+    public virtual List<Comment> Comments { get; set; } = [];
 
     public User()
     {
