@@ -2,8 +2,8 @@
 <div class="container">
     <div class="header">
         <div class="author">
-            <img src="@MediaUrlService.Url(Comment.Author.AvatarSrc)" class="avatar"/>
-            <p>@@@Comment.Author.UserName</p>
+            <img src="@MediaUrlService.Url(Comment.Author?.AvatarSrc ?? "/media/avatars/default-avatar.webp")" class="avatar"/>
+            <p>@@@(Comment.Author?.UserName ?? "Anonymous")</p>
         </div>
     </div>
     <small>@Comment.DatePublished.ToString("dd. MM. yyyy")</small>

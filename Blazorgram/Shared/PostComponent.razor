@@ -1,5 +1,8 @@
+@using PikagramClasslib.Contracts
 @using PikagramClasslib.Enums
 @using PikagramClasslib.Models
+@using PikagramClasslib.Services.Api
+@inject ICommentsApi CommentsApi
 
 <div class="container" id="@Post.Id">
     <div class="media-container">
@@ -15,19 +18,22 @@
     <div class="content">
         <div class="author">
             <img src="@MediaUrlService.Url(Post.Author.AvatarSrc)" class="avatar"/>
-            <a asp-controller="Profile" asp-action="@Post.Author.UserName">
-                <p>@@@Post.Author.UserName</p>
-            </a>
+            <p>@@@Post.Author.UserName</p>
         </div>
         <small>@Post.DatePublished.ToString("dd. MM. yyyy")</small>
         <p>@Post.Text</p>
         <p>@Post.FormatTags()</p>
-        <form class="comment-form">
-            <textarea name="Content" placeholder="Sem napište komentář" required></textarea>
+        <div class="comment-form">
+            <textarea
+                placeholder="Sem napište komentář"
+                @bind="CommentTextArea"
+                @bind:event="oninput"
+            >
+            </textarea>
             <div>
-                <button type="submit">Okomentovat</button>
+                <button @onclick="OnCommentPosted">Okomentovat</button>
             </div>
-        </form>
+        </div>
         <div class="comments">
             @foreach (var comment in Post.Comments)
             {
@@ -39,4 +45,15 @@
 
 @code {
     [Parameter] public Post Post { get; set; }
+    private string CommentTextArea = string.Empty;
+
+    private void OnCommentPosted()
+    {
+        CommentsApi.CreateCommentAsync(new ICommentContract.CreateCommentRequest(
+            Post.Id, null, CommentTextArea));
+        var comment = new Comment(Guid.Empty, Post.Id, CommentTextArea, DateTime.Now);
+        Post.Comments.Add(comment);
+        CommentTextArea = string.Empty;
+    }
+
 }
