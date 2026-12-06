@@ -1,19 +1,14 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Pikagram.Enums;
-using Pikagram.Models;
-using Pikagram.Services;
+using Pikagram.Services.Api;
 using Pikagram.Utils;
-using Pikagram.ViewModels;
 using Pikagram.ViewModels.ProfileViewModel;
-using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
 [Route("profile")]
-public class ProfileController(UserManager<User> userManager) : Controller
+public class ProfileController(UserManager<User> userManager, IUserApi userApi, IPostsApi postsApi, ICommentsApi commentsApi) : Controller
 {
     [HttpGet("{username}")]
     public async Task<IActionResult> ProfilePage(string? username, int tab = 1)
@@ -23,19 +18,8 @@ public class ProfileController(UserManager<User> userManager) : Controller
             return LocalRedirect("/");
         }
         
-        var user = await db.Users
-            .Include(user => user.Posts)
-            .Include(user => user.Likes)
-            .Include(user => user.Comments)
-            .Include(user => user.Followers)
-            .Include(user => user.Following)
-            .FirstOrDefaultAsync(x => x.UserName == username.ToLower());
+        var user = await userApi.GetUserDataByUsernameAsync(username);
         var me = await userManager.GetUserAsync(User);
-        
-        if (user == null)
-        {
-            return NotFound();
-        }
 
         var userId = userManager.GetUserGuid(User);
         ViewBag.FollowerCount = user.Followers.Count;
@@ -43,7 +27,6 @@ public class ProfileController(UserManager<User> userManager) : Controller
         
         tab = Math.Clamp(tab, 1, 4);
 
-        List<Guid> likedIds = [];
         switch (tab)
         {
             case 1:
@@ -52,14 +35,7 @@ public class ProfileController(UserManager<User> userManager) : Controller
                     .ToList();
                 break;
             case 2:
-                likedIds = user.Likes
-                    .Where(x => x.UserId == user.Id && x.LikedType == LikedType.Post)
-                    .Select(x => x.LikedId)
-                    .ToList();
-                ViewBag.LikedPosts = await db.Posts
-                    .Where(x => likedIds.Contains(x.Id))
-                    .OrderByDescending(x => x.DatePublished)
-                    .ToListAsync();
+                ViewBag.LikedPosts = await postsApi.GetLikedPostsAsync(user.Id);
                 break;
             case 3:
                 ViewBag.Comments = user.Comments
@@ -67,14 +43,7 @@ public class ProfileController(UserManager<User> userManager) : Controller
                         .ToList();
                 break;
             case 4:
-                likedIds = user.Likes
-                    .Where(x => x.UserId == user.Id && x.LikedType == LikedType.Comment)
-                    .Select(x => x.LikedId)
-                    .ToList();
-                ViewBag.LikedComments = await db.Comments
-                    .Where(x => likedIds.Contains(x.Id))
-                    .OrderByDescending(x => x.DatePublished)
-                    .ToListAsync();
+                ViewBag.LikedComments = await commentsApi.GetLikedCommentsAsync(user.Id);
                 break;
         }
 
@@ -92,12 +61,8 @@ public class ProfileController(UserManager<User> userManager) : Controller
     public async Task<IActionResult> Followers(string username)
     {
         ViewBag.UserFollowing = new List<Guid>();
-        ViewBag.Followers = db.Users
-            .Include(x => x.Following)
-            .Where(x => x.UserName == username)
-            .SelectMany(x => x.Followers)
-            .Select(x => x.FollowerUser)
-            .ToList();
+        var profileUser = await userApi.GetUserDataByUsernameAsync(username);
+        ViewBag.Followers = profileUser.Followers;
         
         var user = await userManager.GetUserAsync(User);
         if (user == null)
@@ -114,12 +79,8 @@ public class ProfileController(UserManager<User> userManager) : Controller
     public async Task<IActionResult> Following(string username)
     {
         ViewBag.UserFollowing = new List<Guid>();
-        ViewBag.Following = db.Users
-            .Include(x => x.Following)
-            .Where(x => x.UserName == username)
-            .SelectMany(x => x.Following)
-            .Select(x => x.FollowingUser)
-            .ToList();
+        var profileUser = await userApi.GetUserDataByUsernameAsync(username);
+        ViewBag.Following = profileUser.Following;
         
         var user = await userManager.GetUserAsync(User);
         if (user == null)

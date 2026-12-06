@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Pikagram.Enums;
-using Pikagram.Models;
+using Microsoft.AspNetCore.SignalR;
 using Pikagram.Services;
+using Pikagram.Services.Api;
 using Pikagram.ViewModels.ProfileViewModel;
+using PikagramClasslib.Contracts;
+using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
 using static Pikagram.Utils.UrlUtils;
 
@@ -12,23 +14,24 @@ namespace Pikagram.Controllers;
 
 [Authorize]
 [Route("user")]
-public class UserController(UserManager<User> userManager, MediaService mediaService) : Controller
+public class UserController(UserManager<User> userManager, MediaService mediaService, IUserApi userApi) : Controller
 {
     [HttpPost("change-background")]
     public async Task<IActionResult> ChangeBackground(
-        [FromForm, Bind(Prefix = nameof(ProfileViewModel.BackgroundForm))] ChangeBackgroundViewModel model)
+        [FromForm, Bind(Prefix = nameof(ProfileViewModel.BackgroundForm))]
+        ChangeBackgroundViewModel model)
     {
         if (!ModelState.IsValid)
         {
             return LocalRedirect(GetProfileUrl());
         }
-        
+
         var user = await userManager.GetUserAsync(User);
         if (user == null)
         {
             return Unauthorized();
         }
-        
+
         var saveResult = await mediaService.SaveMedia(model.Media, "backgrounds", user.Id.ToString());
         if (!saveResult.HasValue)
         {
@@ -42,27 +45,28 @@ public class UserController(UserManager<User> userManager, MediaService mediaSer
             ModelState.AddModelError(string.Empty, "Neplatný formát obrázku");
             return LocalRedirect(GetProfileUrl());
         }
-        
-        user.ChangeBackgroundSrc(WithRandomQueryParam(saveResult.Value.relpath));
-        await db.SaveChangesAsync();
+
+        await userApi.ChangeBackgroundAsync(
+            new IUsersContract.ChangeBackgroundRequest(user.Id, WithRandomQueryParam(saveResult.Value.relpath)));
         return LocalRedirect(GetProfileUrl());
     }
 
     [HttpPost("change-avatar")]
     public async Task<IActionResult> ChangeAvatar(
-        [FromForm, Bind(Prefix = nameof(ProfileViewModel.AvatarForm))] ChangeAvatarViewModel model)
+        [FromForm, Bind(Prefix = nameof(ProfileViewModel.AvatarForm))]
+        ChangeAvatarViewModel model)
     {
         if (!ModelState.IsValid)
         {
             return LocalRedirect(GetProfileUrl());
         }
-        
+
         var user = await userManager.GetUserAsync(User);
         if (user == null)
         {
             return Unauthorized();
         }
-        
+
         var saveResult = await mediaService.SaveMedia(model.Media, "avatars", user.Id.ToString());
         if (!saveResult.HasValue)
         {
@@ -76,29 +80,30 @@ public class UserController(UserManager<User> userManager, MediaService mediaSer
             ModelState.AddModelError(string.Empty, "Neplatný formát obrázku");
             return LocalRedirect(GetProfileUrl());
         }
-        
-        user.ChangeAvatarSrc(WithRandomQueryParam(saveResult.Value.relpath));
-        await db.SaveChangesAsync();
+
+        await userApi.ChangeAvatarAsync(
+            new IUsersContract.ChangeAvatarRequest(user.Id, WithRandomQueryParam(saveResult.Value.relpath)));
         return LocalRedirect(GetProfileUrl());
     }
 
     [HttpPost("change-bio")]
     public async Task<IActionResult> ChangeBio(
-        [FromForm, Bind(Prefix = nameof(ProfileViewModel.BioForm))] ChangeBioViewModel model)
+        [FromForm, Bind(Prefix = nameof(ProfileViewModel.BioForm))]
+        ChangeBioViewModel model)
     {
         if (!ModelState.IsValid)
         {
             return LocalRedirect(GetProfileUrl());
         }
-        
+
         var user = await userManager.GetUserAsync(User);
         if (user == null)
         {
             return Unauthorized();
         }
-        
-        user.ChangeBio(model.Bio);
-        await db.SaveChangesAsync();
+
+        await userApi.ChangeBioAsync(
+            new IUsersContract.ChangeBioRequest(user.Id, model.Bio));
         return LocalRedirect(GetProfileUrl());
     }
 

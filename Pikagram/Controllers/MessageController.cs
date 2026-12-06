@@ -1,15 +1,17 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Pikagram.Services.Api;
 using Pikagram.Utils;
 using Pikagram.ViewModels;
+using PikagramClasslib.Contracts;
 using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
 [Authorize]
 [Route("message")]
-public class MessageController(UserManager<User> userManager) : Controller
+public class MessageController(UserManager<User> userManager, IMessageApi messageApi, IUserApi userApi) : Controller
 {
     [HttpGet("{receiverId:guid}")]
     public async Task<IActionResult> MessagePage(Guid receiverId)
@@ -20,23 +22,10 @@ public class MessageController(UserManager<User> userManager) : Controller
             return Unauthorized();
         }
 
-        var receiver = await db.Users
-            .Where(x => x.Id == receiverId)
-            .FirstOrDefaultAsync();
+        var receiver = await userApi.GetUserDataAsync(receiverId);
 
-        if (receiver == null)
-        {
-            return BadRequest("Uživatel nenalezen");
-        }
-
-        var messages = await db.Messages
-            .Include(x => x.Receiver)
-            .Include(x => x.Sender)
-            .Where(x =>
-                (x.SenderId == senderId && x.ReceiverId == receiverId) ||
-                (x.SenderId == receiverId && x.ReceiverId == senderId))
-            .OrderByDescending(x => x.DateSent)
-            .ToListAsync();
+        var messages = await messageApi.GetMessagesAsync(receiverId,
+            new IMessageContract.GetMessagesRequest(senderId.Value));
 
         ViewBag.Receiver = receiver;
         ViewBag.Messages = messages;
@@ -52,9 +41,8 @@ public class MessageController(UserManager<User> userManager) : Controller
             return Unauthorized();
         }
 
-        var message = new Message(senderId.Value, receiverId, model.Message);
-        db.Messages.Add(message);
-        await db.SaveChangesAsync();
+        await messageApi.SendMessageAsync(receiverId,
+            new IMessageContract.SendMessageRequest(senderId.Value, model.Message));
         return LocalRedirect(GetMessageUrl(receiverId));
     }
     

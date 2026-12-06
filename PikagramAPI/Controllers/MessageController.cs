@@ -9,7 +9,7 @@ namespace PikagramAPI.Controllers;
 public class MessageController(AppDbContext db) : ControllerBase
 {
     [HttpGet("{receiverId:guid}")]
-    public async Task<ActionResult<List<Message>>> GetMessagesAsync(Guid receiverId, [FromBody] IMessageContract.GetMessagesRequest request)
+    public async Task<ActionResult<List<Message>>> GetMessagesAsync(Guid receiverId, [FromQuery] IMessageContract.GetMessagesRequest request)
     {
         var messages = await db.Messages
             .Include(x => x.Receiver)

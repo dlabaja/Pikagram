@@ -14,9 +14,4 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseLazyLoadingProxies().UseSqlite(builder.Configuration.GetConnectionString("MainDb"));
 });
 
-app.MapControllerRoute(
-        name: "default",
-        pattern: "api/{controller}/{action}/{id?}")
-    .WithStaticAssets();
-
 app.Run();

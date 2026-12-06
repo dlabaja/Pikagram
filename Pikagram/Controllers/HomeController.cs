@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PikagramClasslib.Enums;
+using Pikagram.Services.Api;
 using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
-public class HomeController(UserManager<User> userManager) : Controller
+public class HomeController(UserManager<User> userManager, IPostsApi postsApi) : Controller
 {
     public async Task<IActionResult> Index(int tab = 1)
     {
@@ -18,36 +18,20 @@ public class HomeController(UserManager<User> userManager) : Controller
         
         if (tab == 1 || user == null)
         {
-            ViewBag.Posts = await db.Posts
-                .OrderByDescending(x => x.DatePublished)
-                .Take(50)
-                .ToListAsync();
+            ViewBag.Posts = await postsApi.GetNewestPostsAsync();
             return View();
         }
         
         switch (tab)
         {
             case 2:
-                ViewBag.Posts = await db.Posts
-                    .Where(x => x.AuthorId == user.Id)
-                    .OrderByDescending(x => x.DatePublished)
-                    .ToListAsync();
+                ViewBag.Posts = await postsApi.GetUserPostsAsync(user.Id);
                 break;
             case 3:
-                var likedIds = await db.Likes
-                    .Where(x => x.UserId == user.Id && x.LikedType == LikedType.Post)
-                    .Select(x => x.LikedId)
-                    .ToListAsync();
-                ViewBag.Posts = user.Posts
-                    .Where(x => likedIds.Contains(x.Id))
-                    .OrderByDescending(x => x.DatePublished)
-                    .ToList();
+                ViewBag.Posts = await postsApi.GetLikedPostsAsync(user.Id);
                 break;
             case 4:
-                ViewBag.Posts = user.Following
-                    .SelectMany(x => x.FollowingUser.Posts)
-                    .OrderByDescending(x => x.DatePublished)
-                    .ToList();
+                ViewBag.Posts = await postsApi.GetFollowedUserPostsAsync(user.Id);
                 break;
         }
 

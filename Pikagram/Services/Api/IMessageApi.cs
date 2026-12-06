@@ -1,0 +1,14 @@
+using PikagramClasslib.Contracts;
+using PikagramClasslib.Models;
+using Refit;
+
+namespace Pikagram.Services.Api;
+
+public interface IMessageApi
+{
+    [Get("/api/message/{receiverId}")]
+    Task<List<Message>> GetMessagesAsync(Guid receiverId, [Query] IMessageContract.GetMessagesRequest request);
+
+    [Post("/api/message/send/{receiverId}")]
+    Task SendMessageAsync(Guid receiverId, [Body] IMessageContract.SendMessageRequest request);
+}

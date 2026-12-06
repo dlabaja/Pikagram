@@ -62,4 +62,18 @@ public class CommentsController(AppDbContext db) : ControllerBase
 
         return Ok();
     }
+    
+    [HttpGet("liked/{userId:guid}")]
+    public async Task<ActionResult<List<Post>>> GetLikedCommentsAsync(Guid userId)
+    {
+        var likedIds = await db.Likes
+            .Where(x => x.UserId == userId && x.LikedType == LikedType.Comment)
+            .Select(x => x.LikedId)
+            .ToListAsync();
+        var posts = await db.Comments
+            .Where(x => likedIds.Contains(x.Id))
+            .OrderByDescending(x => x.DatePublished)
+            .ToListAsync();
+        return Ok(posts);
+    } 
 }

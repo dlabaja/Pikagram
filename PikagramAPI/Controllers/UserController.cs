@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Pikagram.Utils;
 using PikagramClasslib.Contracts;
 using PikagramClasslib.Models;
 
@@ -21,7 +20,7 @@ public class UserController(AppDbContext db) : ControllerBase
             return NotFound();
         }
         
-        user.ChangeBackgroundSrc(UrlUtils.WithRandomQueryParam(request.Src));
+        user.ChangeBackgroundSrc(request.Src);
         await db.SaveChangesAsync();
         return Ok();
     }
@@ -36,7 +35,7 @@ public class UserController(AppDbContext db) : ControllerBase
             return NotFound();
         }
         
-        user.ChangeAvatarSrc(UrlUtils.WithRandomQueryParam(request.Src));
+        user.ChangeAvatarSrc(request.Src);
         await db.SaveChangesAsync();
         return Ok();
     }
@@ -51,27 +50,9 @@ public class UserController(AppDbContext db) : ControllerBase
             return NotFound();
         }
         
-        user.ChangeBio(UrlUtils.WithRandomQueryParam(request.Bio));
+        user.ChangeBio(request.Bio);
         await db.SaveChangesAsync();
         return Ok();
-    }
-
-    [HttpGet("followers/{userId:guid}")]
-    public async Task<ActionResult<List<User>>> GetFollowersAsync(Guid userId)
-    {
-        var followers = await db.Followers
-            .Where(x => x.FollowingId == userId)
-            .ToListAsync();
-        return Ok(followers);
-    }
-    
-    [HttpGet("following/{userId:guid}")]
-    public async Task<ActionResult<List<User>>> GetFollowingAsync(Guid userId)
-    {
-        var followers = await db.Followers
-            .Where(x => x.FollowerId == userId)
-            .ToListAsync();
-        return Ok(followers);
     }
     
     [HttpGet("likes/{userId:guid}")]
@@ -82,9 +63,27 @@ public class UserController(AppDbContext db) : ControllerBase
             .ToListAsync();
         return Ok(likes);
     }
+    
+    [HttpGet("user/{userId:guid}")]
+    public async Task<ActionResult<User>> GetUserDataAsync(Guid userId)
+    {
+        var user = await db.Users
+            .Include(user => user.Posts)
+            .Include(user => user.Likes)
+            .Include(user => user.Comments)
+            .Include(user => user.Followers)
+            .Include(user => user.Following)
+            .FirstOrDefaultAsync(x => x.Id == userId);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(user);
+    }
 
     [HttpGet("user/{username}")]
-    public async Task<ActionResult<User>> GetUserDataAsync(string username)
+    public async Task<ActionResult<User>> GetUserDataByUsernameAsync(string username)
     {
         var user = await db.Users
             .Include(user => user.Posts)
@@ -102,7 +101,7 @@ public class UserController(AppDbContext db) : ControllerBase
     }
 
     [HttpGet("search/{usernameStart}")]
-    public async Task<ActionResult<List<User>>> GetUsersAsync(string usernameStart)
+    public async Task<ActionResult<List<User>>> GetUsersByUsernameStartAsync(string usernameStart)
     {
         var users = await db.Users
             .Where(x => x.UserName != null && x.UserName.StartsWith(usernameStart))

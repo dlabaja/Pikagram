@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Pikagram.Services;
+using Pikagram.Services.Api;
 using PikagramAPI;
 using PikagramClasslib.Models;
+using Refit;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +41,13 @@ builder.Services.ConfigureApplicationCookie(options =>
 // moje vlastní service na správu médií
 builder.Services.AddScoped<MediaService>();
 
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? throw new Exception("Chybí ti Api url");
+
+AddApiService<IMessageApi>();
+AddApiService<ICommentsApi>();
+AddApiService<IPostsApi>();
+AddApiService<IUserApi>();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -66,3 +75,10 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+return;
+
+// generuje mi api metody
+void AddApiService<TClient>() where TClient : class =>
+    builder.Services
+        .AddRefitClient<TClient>()
+        .ConfigureHttpClient(c => c.BaseAddress = new Uri(apiBaseUrl));

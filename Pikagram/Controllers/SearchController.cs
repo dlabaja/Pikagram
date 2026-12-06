@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Pikagram.Models;
+using Pikagram.Services.Api;
 using Pikagram.ViewModels;
 using PikagramClasslib.Models;
 
 namespace Pikagram.Controllers;
 
-public class SearchController(UserManager<User> userManager) : Controller
+public class SearchController(UserManager<User> userManager, IUserApi userApi) : Controller
 {
     public IActionResult Index()
     {
@@ -21,9 +21,7 @@ public class SearchController(UserManager<User> userManager) : Controller
             return View(model);
         }
 
-        var users = db.Users
-            .Where(x => x.UserName != null && x.UserName.StartsWith(model.Text.Trim().ToLower()))
-            .ToList();
+        var users = await userApi.GetUsersByUsernameStartAsync(model.Text.Trim().ToLower());
 
         ViewBag.Users = users;
         ViewBag.Following = new List<Guid>();
