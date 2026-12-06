@@ -66,6 +66,20 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/error");
 }
 
+var webRoot = Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+string[] mediaFolders =
+[
+    Path.Combine(webRoot, "media"),
+    Path.Combine(webRoot, "media", "avatars"),
+    Path.Combine(webRoot, "media", "backgrounds"),
+    Path.Combine(webRoot, "media", "posts")
+];
+
+foreach (var folder in mediaFolders)
+{
+    Directory.CreateDirectory(folder);
+}
+
 // error handling stránka
 app.UseStatusCodePagesWithReExecute("/error/{0}");
 
