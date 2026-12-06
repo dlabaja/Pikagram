@@ -1,0 +1,19 @@
+@using PikagramClasslib.Models
+<div class="comment_container">
+    <div class="comment__header">
+        <div class="comment__author">
+            <img src="@Comment.Author.AvatarSrc" class="comment__avatar"/>
+            <a asp-controller="Profile" asp-action="@Comment.Author.UserName">
+                <p>@@@Comment.Author.UserName</p>
+            </a>
+        </div>
+    </div>
+    <small>@Comment.DatePublished.ToString("dd. MM. yyyy")</small>
+    <p>@Comment.Text</p>
+</div>
+
+
+@code {
+    [Parameter]
+    public Comment Comment { get; set; }
+}

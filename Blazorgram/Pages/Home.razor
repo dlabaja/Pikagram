@@ -1,7 +1,23 @@
 ﻿@page "/"
+@using Blazorgram.Shared
+@using PikagramClasslib.Services.Api
+@using Post = PikagramClasslib.Models.Post
+@inject IPostsApi postsApi
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Blazorgram</PageTitle>
 
-<h1>Hello, world!</h1>
+<div>
+    @foreach (var post in _posts)
+    {
+        <PostComponent Post="post"></PostComponent>
+    }
+</div>
 
-Welcome to your new app.
+@code {
+    private List<Post> _posts = [];
+    
+    protected override async Task OnInitializedAsync()
+    {
+        _posts = await postsApi.GetNewestPostsAsync();
+    }
+}

@@ -1,0 +1,70 @@
+/* <html> tag */
+:root {
+  --header-height: 60px;
+  --footer-height: 60px;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'BalsamiqSans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/BalsamiqSans-Regular.ttf');
+}
+
+* {
+  /* height se počítá od border -> padding */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "BalsamiqSans", serif;
+  padding: 0 16px;
+}
+
+p {
+  margin: 8px 0;
+}
+
+textarea {
+  min-height: 60px;
+  min-width: 200px;
+  padding: 8px;
+}
+
+select {
+  height: 40px;
+  padding: 8px;
+}
+
+input {
+  height: 40px;
+  padding: 8px;
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  height: unset;
+  padding: unset;
+  width: unset;
+}
+
+input[type="file"] {
+  padding: unset;
+  height: fit-content;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.input-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}

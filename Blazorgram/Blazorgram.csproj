@@ -10,6 +10,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
+    <PackageReference Include="Refit" Version="17.1.0" />
+    <PackageReference Include="Refit.HttpClientFactory" Version="17.1.0" />
+    <PackageReference Include="Refit.HttpClientFactory.Reflection" Version="17.1.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -57,6 +60,11 @@
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\js\bootstrap.js.map" />
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\js\bootstrap.min.js" />
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map" />
+    <_ContentIncludedByDefault Remove="wwwroot\sample-data\weather.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PikagramClasslib\PikagramClasslib.csproj" />
   </ItemGroup>
 
 </Project>

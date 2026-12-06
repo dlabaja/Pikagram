@@ -1,0 +1,10 @@
+.header {
+  height: 100px;
+  padding: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo {
+  height: 100%;
+}

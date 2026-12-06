@@ -1,0 +1,42 @@
+@using PikagramClasslib.Enums
+@using PikagramClasslib.Models
+
+<div class="post__container" id="@Post.Id">
+    <div class="post__media-container">
+        @if (Post.MediaType == MediaType.Image)
+        {
+            <img src="@Post.MediaSrc" alt="post" class="post__media"/>
+        }
+        else
+        {
+            <video src="@Post.MediaSrc" class="post__media" controls></video>
+        }
+    </div>
+    <div class="post__content">
+        <div class="post__author">
+            <img src="@Post.Author.AvatarSrc" class="post__avatar"/>
+            <a asp-controller="Profile" asp-action="@Post.Author.UserName">
+                <p>@@@Post.Author.UserName</p>
+            </a>
+        </div>
+        <small>@Post.DatePublished.ToString("dd. MM. yyyy")</small>
+        <p>@Post.Text</p>
+        <p>@Post.FormatTags()</p>
+        <form class="post__comment-form">
+            <textarea name="Content" placeholder="Sem napište komentář" required></textarea>
+            <div>
+                <button type="submit">Okomentovat</button>
+            </div>
+        </form>
+        <div class="post__comments">
+            @foreach (var comment in Post.Comments)
+            {
+                <partial name="Components/_Comment" model="@(comment)"/>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Post Post { get; set; }
+}
