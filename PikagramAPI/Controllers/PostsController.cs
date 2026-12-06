@@ -112,4 +112,30 @@ public class PostsController(AppDbContext db) : ControllerBase
             .ToListAsync();
         return Ok(posts);
     }
+    
+    [Authorize]
+    [HttpPost("like/{postId:guid}")]
+    public async Task<ActionResult> LikePostAsync(Guid postId, [FromBody] IPostsContract.LikePostRequest request)
+    {
+        var like = new Like(request.UserId, postId, LikedType.Post);
+        db.Likes.Add(like);
+        await db.SaveChangesAsync();
+        return Ok();
+    }
+    
+    [Authorize]
+    [HttpPost("unlike/{postId:guid}")]
+    public async Task<ActionResult> UnlikePostAsync(Guid postId, [FromBody] IPostsContract.UnlikePostRequest request)
+    {
+        var rowsDeleted = await db.Likes
+            .Where(x => x.LikedId == postId && x.UserId == request.UserId && x.LikedType == LikedType.Post)
+            .ExecuteDeleteAsync();
+
+        if (rowsDeleted == 0)
+        {
+            return NotFound();
+        }
+
+        return Ok();
+    }
 }

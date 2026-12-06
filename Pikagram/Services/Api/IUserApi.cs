@@ -15,19 +15,13 @@ public interface IUserApi
     [Put("/api/user/change-bio")]
     Task ChangeBioAsync([Body] IUsersContract.ChangeBioRequest request);
 
-    [Get("/api/user/followers/{userId}")]
-    Task<List<Follower>> GetFollowersAsync(Guid userId);
-
-    [Get("/api/user/following/{userId}")]
-    Task<List<Follower>> GetFollowingAsync(Guid userId);
-
     [Get("/api/user/likes/{userId}")]
     Task<List<Like>> GetLikesAsync(Guid userId);
 
-    [Get("/api/user/user/{userId}")]
+    [Get("/api/user/data/{userId}")]
     Task<User> GetUserDataAsync(Guid userId);
-    
-    [Get("/api/user/user/{username}")]
+
+    [Get("/api/user/data/{username}")]
     Task<User> GetUserDataByUsernameAsync(string username);
 
     [Get("/api/user/search/{usernameStart}")]
@@ -37,5 +31,5 @@ public interface IUserApi
     Task FollowAsync(Guid followedUserId, [Body] IUsersContract.FollowRequest request);
 
     [Post("/api/user/unfollow/{unfollowedUserId}")]
-    Task UnfollowAsync(Guid unfollowedUserId, [Body] IUsersContract.FollowRequest request);
+    Task UnfollowAsync(Guid unfollowedUserId, [Body] IUsersContract.UnfollowRequest request);
 }

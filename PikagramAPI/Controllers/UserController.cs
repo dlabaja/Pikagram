@@ -64,7 +64,7 @@ public class UserController(AppDbContext db) : ControllerBase
         return Ok(likes);
     }
     
-    [HttpGet("user/{userId:guid}")]
+    [HttpGet("data/{userId:guid}")]
     public async Task<ActionResult<User>> GetUserDataAsync(Guid userId)
     {
         var user = await db.Users
@@ -82,7 +82,7 @@ public class UserController(AppDbContext db) : ControllerBase
         return Ok(user);
     }
 
-    [HttpGet("user/{username}")]
+    [HttpGet("data/{username}")]
     public async Task<ActionResult<User>> GetUserDataByUsernameAsync(string username)
     {
         var user = await db.Users
@@ -125,7 +125,7 @@ public class UserController(AppDbContext db) : ControllerBase
     
     [Authorize]
     [HttpPost("unfollow/{unfollowedUserId:guid}")]
-    public async Task<IActionResult> UnfollowAsync(Guid unfollowedUserId, [FromBody] IUsersContract.FollowRequest request)
+    public async Task<IActionResult> UnfollowAsync(Guid unfollowedUserId, [FromBody] IUsersContract.UnfollowRequest request)
     {
         if (unfollowedUserId == request.UserId)
         {

@@ -29,4 +29,10 @@ public interface IPostsApi
 
     [Get("/api/posts/followed/{userId}")]
     Task<List<Post>> GetFollowedUserPostsAsync(Guid userId);
+
+    [Post("/api/posts/like/{postId}")]
+    Task LikePostAsync(Guid postId, [Body] IPostsContract.LikePostRequest request);
+
+    [Post("/api/posts/unlike/{postId}")]
+    Task UnlikePostAsync(Guid postId, [Body] IPostsContract.UnlikePostRequest request);
 }

@@ -33,7 +33,7 @@ public class CommentsController(AppDbContext db) : ControllerBase
     
     [Authorize]
     [HttpPost("unlike/{commentId:guid}")]
-    public async Task<ActionResult> UnlikeCommentAsync(Guid commentId, [FromBody] ICommentContract.LikeCommentRequest request)
+    public async Task<ActionResult> UnlikeCommentAsync(Guid commentId, [FromBody] ICommentContract.UnlikeCommentRequest request)
     {
         var rowsDeleted = await db.Likes
             .Where(x => x.LikedId == commentId && x.UserId == request.UserId && x.LikedType == LikedType.Comment)
@@ -49,7 +49,7 @@ public class CommentsController(AppDbContext db) : ControllerBase
     
     [Authorize]
     [HttpDelete("delete/{commentId:guid}")]
-    public async Task<ActionResult> DeleteCommentAsync(Guid commentId, [FromBody] ICommentContract.LikeCommentRequest request)
+    public async Task<ActionResult> DeleteCommentAsync(Guid commentId, [FromBody] ICommentContract.DeleteCommentRequest request)
     {
         var rowsDeleted = await db.Comments
             .Where(x => x.Id == commentId && x.AuthorId == request.UserId)

@@ -13,10 +13,10 @@ public interface ICommentsApi
     Task LikeCommentAsync(Guid commentId, [Body] ICommentContract.LikeCommentRequest request);
 
     [Post("/api/comments/unlike/{commentId}")]
-    Task UnlikeCommentAsync(Guid commentId, [Body] ICommentContract.LikeCommentRequest request);
+    Task UnlikeCommentAsync(Guid commentId, [Body] ICommentContract.UnlikeCommentRequest request);
 
     [Delete("/api/comments/delete/{commentId}")]
-    Task DeleteCommentAsync(Guid commentId, [Body] ICommentContract.LikeCommentRequest request);
+    Task DeleteCommentAsync(Guid commentId, [Body] ICommentContract.DeleteCommentRequest request);
 
     [Get("/api/comments/liked/{userId}")]
     Task<List<Comment>> GetLikedCommentsAsync(Guid userId);

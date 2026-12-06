@@ -9,4 +9,6 @@ public interface IUsersContract
     public record ChangeBioRequest(Guid UserId, string Bio);
 
     public record FollowRequest(Guid UserId);
+    
+    public record UnfollowRequest(Guid UserId);
 }
