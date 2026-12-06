@@ -14,48 +14,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0343df2c-5bd8-4bc8-ae61-94f96b559a01" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/CommentComponent.razor" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/CommentComponent.razor.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/Footer.razor" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/Footer.razor.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/Header.razor" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/Header.razor.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/Shared/PostComponent.razor" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/wwwroot/BalsamiqSans-Regular.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazorgram/wwwroot/assets/logo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Pikagram/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Pikagram/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Blazorgram.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Blazorgram.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Layout/MainLayout.razor" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Layout/MainLayout.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Layout/MainLayout.razor.css" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Layout/MainLayout.razor.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Layout/NavMenu.razor" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Layout/NavMenu.razor.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Pages/Counter.razor" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Pages/Home.razor" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Pages/Home.razor" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Pages/NotFound.razor" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Pages/Weather.razor" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/Properties/launchSettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Properties/launchSettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/wwwroot/css/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/wwwroot/css/app.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/wwwroot/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/wwwroot/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazorgram/wwwroot/sample-data/weather.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/HomeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/HomeController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/MessageController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/MessageController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/PostsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/PostsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/ProfileController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/ProfileController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/SearchController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/SearchController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/UserController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/UserController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Services/Api/ICommentsApi.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/Services/Api/ICommentsApi.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Services/Api/IMessageApi.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/Services/Api/IMessageApi.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Services/Api/IPostsApi.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/Services/Api/IPostsApi.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Services/Api/IUserApi.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/Services/Api/IUserApi.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/wwwroot/assets/logo.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramClasslib/PikagramClasslib.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/PikagramClasslib.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazorgram/Shared/CommentComponent.razor" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Shared/CommentComponent.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazorgram/Shared/PostComponent.razor" beforeDir="false" afterPath="$PROJECT_DIR$/Blazorgram/Shared/PostComponent.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pikagram.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram.sln.DotSettings.user" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_Comment.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Views/Shared/Components/_Comment.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramAPI/Migrations/AppDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramAPI/Migrations/AppDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramClasslib/Contracts/ICommentContract.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/Contracts/ICommentContract.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PikagramClasslib/Models/Comment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/Models/Comment.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
   </component>
   <component name="DatabaseLocalColorSettings">
     <colors>
@@ -98,6 +76,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/35f55336d1434ec8a63d951d519840da81a00/0c/50e961d0/UserOptions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/39ff9e0e90ff47acad1210fa2fc1a08f40400/05/d19e837f/Ok.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/44235343355d43658aed91de69882e8461728/aa/da7cdef3/LayoutComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/531e42e7d1304bf0b11e108205925e2ac400/f4/52649837/IFormFile.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/5b7509d0625046e4adb47af257ae47252b2d38/64/5c43e81e/DbSet`1.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/5b7509d0625046e4adb47af257ae47252b2d38/c7/3170b91f/CollectionNavigationBuilder`2.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/5b7509d0625046e4adb47af257ae47252b2d38/fc/d016ac0d/EntityFrameworkServiceCollectionExtensions.cs" root0="FORCE_HIGHLIGHTING" />
@@ -121,6 +100,7 @@
     <setting file="file://$PROJECT_DIR$/Pikagram/Services/Api/IPostsApi.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Pikagram/Services/Api/IUserApi.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Pikagram/Services/MediaService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Pikagram/Services/MediaUrlService.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Pikagram/Utils/UrlUtils.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Pikagram/Utils/UserManagerUtils.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Pikagram/ViewModels/SendMessageViewModel.cs" root0="FORCE_HIGHLIGHTING" />
@@ -137,6 +117,14 @@
     <setting file="file://$PROJECT_DIR$/PikagramClasslib/Contracts/ICommentContract.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/PikagramClasslib/Contracts/IMessageContract.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/PikagramClasslib/Contracts/IPostsContract.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Immediate Window" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/Pikagram/Controllers/HomeController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/Pikagram/Controllers/MessageController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/Pikagram/Controllers/PostsController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/Pikagram/Controllers/SearchController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/Pikagram/Controllers/UserController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/Pikagram/Program.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///home/dlabaja/RiderProjects/Pikagram/PikagramClasslib/Models/Comment.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -156,9 +144,9 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Launch Settings Profile.Blazorgram: http.executor": "Run",
-    ".NET Launch Settings Profile.PikagramAPI: http.executor": "Debug",
-    ".NET Launch Settings Profile.Pikogram: http.executor": "Debug",
+    ".NET Launch Settings Profile.Blazorgram: http.executor": "Debug",
+    ".NET Launch Settings Profile.PikagramAPI: http.executor": "Run",
+    ".NET Launch Settings Profile.Pikogram: http.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
@@ -179,7 +167,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.Blazorgram: http">
+  <component name="RunManager" selected=".NET Launch Settings Profile.PikagramAPI: http">
     <configuration name="Blazorgram: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Blazorgram/Blazorgram.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net10.0" />
@@ -308,11 +296,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="sekce na profilu" />
-    <MESSAGE value="fyp" />
-    <MESSAGE value="follower page" />
-    <MESSAGE value="search" />
-    <MESSAGE value="edit příspěvků" />
     <MESSAGE value="změna bia a avataru" />
     <MESSAGE value="stuff" />
     <MESSAGE value="message api" />
@@ -333,7 +316,12 @@
     <MESSAGE value="úprava endpointů" />
     <MESSAGE value="js a apiUrl" />
     <MESSAGE value="blazorgram" />
-    <option name="LAST_COMMIT_MESSAGE" value="blazorgram" />
+    <MESSAGE value="blazorgram komponenty a tak" />
+    <MESSAGE value="refit v classlib" />
+    <MESSAGE value="migrace medií na API" />
+    <MESSAGE value="migrace médií do API dokončena" />
+    <MESSAGE value="blazor už vypadá nice" />
+    <option name="LAST_COMMIT_MESSAGE" value="blazor už vypadá nice" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

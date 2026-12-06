@@ -3,8 +3,8 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
-/Pikagram/wwwroot/media/posts/*
-/Pikagram/wwwroot/media/avatars/*
-/Pikagram/wwwroot/media/backgrounds/*
+/PikagramAPI/wwwroot/media/posts/*
+/PikagramAPI/wwwroot/media/avatars/*
+/PikagramAPI/wwwroot/media/backgrounds/*
 /PikagramAPI/database.sqlite*
 /Pikagram/publish
