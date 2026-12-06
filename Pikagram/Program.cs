@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Pikagram.Services;
 using Pikagram.Services.Api;
 using PikagramAPI;
@@ -15,6 +16,16 @@ builder.Services.AddRouting(options =>
 {
     // url s uppercasem je odporný
     options.LowercaseUrls = true;
+});
+
+// tohle je prasárna a nemá to tady co dělat
+// bez toho by mi ale nefungovala identita
+// a nechci identitu přepisovat celou na backend
+// nikde jinde v projektu už to nepoužívám, jenom tady kvůli initu
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    // Connection String mám v appsettings.json
+    options.UseLazyLoadingProxies().UseSqlite(builder.Configuration.GetConnectionString("MainDb"));
 });
 
 // konfigurace identity

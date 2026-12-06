@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 
 namespace PikagramClasslib.Models;
@@ -15,8 +16,10 @@ public class User : IdentityUser<Guid>
     [MaxLength(250)]
     public string Bio { get; private set; } = string.Empty;
     [MaxLength(250)]
+    [JsonInclude]
     public string AvatarSrc { get; private set; } = DefaultAvatarSrc;
     [MaxLength(250)]
+    [JsonInclude]
     public string BackgroundSrc { get; private set; } = DefaultBackgroundSrc;
     public virtual List<Like> Likes { get; private set; } = [];
     public virtual List<Post> Posts { get; private set; } = [];

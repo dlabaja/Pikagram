@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PikagramClasslib.Contracts;
@@ -11,18 +10,16 @@ namespace PikagramAPI.Controllers;
 [Route("api/comments")]
 public class CommentsController(AppDbContext db) : ControllerBase
 {
-    [Authorize]
-    [HttpPost("create/{postId:guid}")]
-    public async Task<ActionResult<Guid>> CreateCommentAsync(Guid postId, [FromBody] ICommentContract.CreateCommentRequest request)
+    [HttpPost("create/")]
+    public async Task<ActionResult<Guid>> CreateCommentAsync([FromBody] ICommentContract.CreateCommentRequest request)
     {
-        var comment = new Comment(request.UserId, postId, request.Content, DateTime.UtcNow);
+        var comment = new Comment(request.UserId, request.PostId, request.Content, DateTime.UtcNow);
         db.Comments.Add(comment);
         await db.SaveChangesAsync();
         return Ok(comment.Id);
     }
 
-    [Authorize]
-    [HttpPost("like/{commentId:guid}")]
+    [HttpPost("{commentId:guid}/like")]
     public async Task<ActionResult> LikeCommentAsync(Guid commentId, [FromBody] ICommentContract.LikeCommentRequest request)
     {
         var like = new Like(request.UserId, commentId, LikedType.Comment);
@@ -31,8 +28,7 @@ public class CommentsController(AppDbContext db) : ControllerBase
         return Ok();
     }
     
-    [Authorize]
-    [HttpPost("unlike/{commentId:guid}")]
+    [HttpPost("{commentId:guid}/unlike")]
     public async Task<ActionResult> UnlikeCommentAsync(Guid commentId, [FromBody] ICommentContract.UnlikeCommentRequest request)
     {
         var rowsDeleted = await db.Likes
@@ -47,8 +43,7 @@ public class CommentsController(AppDbContext db) : ControllerBase
         return Ok();
     }
     
-    [Authorize]
-    [HttpDelete("delete/{commentId:guid}")]
+    [HttpDelete("{commentId:guid}/delete")]
     public async Task<ActionResult> DeleteCommentAsync(Guid commentId, [FromBody] ICommentContract.DeleteCommentRequest request)
     {
         var rowsDeleted = await db.Comments
@@ -63,7 +58,7 @@ public class CommentsController(AppDbContext db) : ControllerBase
         return Ok();
     }
     
-    [HttpGet("liked/{userId:guid}")]
+    [HttpGet("{userId:guid}/liked")]
     public async Task<ActionResult<List<Post>>> GetLikedCommentsAsync(Guid userId)
     {
         var likedIds = await db.Likes

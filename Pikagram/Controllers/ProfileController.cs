@@ -18,36 +18,34 @@ public class ProfileController(UserManager<User> userManager, IUserApi userApi, 
             return LocalRedirect("/");
         }
         
-        var user = await userApi.GetUserDataByUsernameAsync(username);
+        var user = await userApi.GetUserByUsernameAsync(username);
+        var followers = await userApi.GetFollowersAsync(user.Id);
+        var following = await userApi.GetFollowingAsync(user.Id);
         var me = await userManager.GetUserAsync(User);
 
         var userId = userManager.GetUserGuid(User);
-        ViewBag.FollowerCount = user.Followers.Count;
-        ViewBag.FollowingCount = user.Following.Count;
+        ViewBag.FollowerCount = followers.Count;
+        ViewBag.FollowingCount = following.Count;
         
         tab = Math.Clamp(tab, 1, 4);
 
         switch (tab)
         {
             case 1:
-                ViewBag.Posts = user.Posts
-                    .OrderByDescending(x => x.DatePublished)
-                    .ToList();
+                ViewBag.Posts = await userApi.GetPostsAsync(user.Id);
                 break;
             case 2:
                 ViewBag.LikedPosts = await postsApi.GetLikedPostsAsync(user.Id);
                 break;
             case 3:
-                ViewBag.Comments = user.Comments
-                        .OrderByDescending(x => x.DatePublished)
-                        .ToList();
+                ViewBag.Comments = await userApi.GetCommentsAsync(user.Id);
                 break;
             case 4:
                 ViewBag.LikedComments = await commentsApi.GetLikedCommentsAsync(user.Id);
                 break;
         }
 
-        ViewBag.IsFollowing = user.Followers.Select(x => x.FollowerId).Any(x => x == userId);
+        ViewBag.IsFollowing = userId.HasValue && following.Select(x => x.Id).Contains(userId.Value);
         ViewBag.Likes = me?.Likes ?? [];
         ViewBag.User = user;
 
@@ -61,8 +59,8 @@ public class ProfileController(UserManager<User> userManager, IUserApi userApi, 
     public async Task<IActionResult> Followers(string username)
     {
         ViewBag.UserFollowing = new List<Guid>();
-        var profileUser = await userApi.GetUserDataByUsernameAsync(username);
-        ViewBag.Followers = profileUser.Followers;
+        var profileUser = await userApi.GetUserByUsernameAsync(username);
+        ViewBag.Followers = await userApi.GetFollowersAsync(profileUser.Id);
         
         var user = await userManager.GetUserAsync(User);
         if (user == null)
@@ -79,8 +77,8 @@ public class ProfileController(UserManager<User> userManager, IUserApi userApi, 
     public async Task<IActionResult> Following(string username)
     {
         ViewBag.UserFollowing = new List<Guid>();
-        var profileUser = await userApi.GetUserDataByUsernameAsync(username);
-        ViewBag.Following = profileUser.Following;
+        var profileUser = await userApi.GetUserByUsernameAsync(username);
+        ViewBag.Following = await userApi.GetFollowingAsync(profileUser.Id);
         
         var user = await userManager.GetUserAsync(User);
         if (user == null)

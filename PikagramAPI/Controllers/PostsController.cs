@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PikagramClasslib.Contracts;
@@ -26,7 +25,6 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok(post);
     }
 
-    [Authorize]
     [HttpPost("create")]
     public async Task<ActionResult<Guid>> CreatePostAsync([FromBody] IPostsContract.CreatePostRequest request)
     {
@@ -36,8 +34,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok(post.Id);
     }
 
-    [Authorize]
-    [HttpPut("edit/{postId:guid}")]
+    [HttpPut("{postId:guid}/edit")]
     public async Task<ActionResult> EditPostAsync(Guid postId, [FromBody] IPostsContract.EditPostRequest request)
     {
         var post = await db.Posts.FirstOrDefaultAsync(x => x.Id == postId);
@@ -53,8 +50,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok();
     }
 
-    [Authorize]
-    [HttpDelete("delete/{postId:guid}")]
+    [HttpDelete("{postId:guid}/delete")]
     public async Task<ActionResult> DeletePostAsync(Guid postId)
     {
         var rowsDeleted = await db.Posts
@@ -78,7 +74,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok(posts);
     }
 
-    [HttpGet("user/{userId:guid}")]
+    [HttpGet("{userId:guid}/user")]
     public async Task<ActionResult<List<Post>>> GetUserPostsAsync(Guid userId)
     {
         var posts = await db.Posts
@@ -88,7 +84,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok(posts);
     } 
     
-    [HttpGet("liked/{userId:guid}")]
+    [HttpGet("{userId:guid}/liked")]
     public async Task<ActionResult<List<Post>>> GetLikedPostsAsync(Guid userId)
     {
         var likedIds = await db.Likes
@@ -102,7 +98,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok(posts);
     } 
     
-    [HttpGet("followed/{userId:guid}")]
+    [HttpGet("{userId:guid}/followed")]
     public async Task<ActionResult<List<Post>>> GetFollowedUserPostsAsync(Guid userId)
     {
         var posts = await db.Followers
@@ -113,8 +109,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok(posts);
     }
     
-    [Authorize]
-    [HttpPost("like/{postId:guid}")]
+    [HttpPost("{postId:guid}/like")]
     public async Task<ActionResult> LikePostAsync(Guid postId, [FromBody] IPostsContract.LikePostRequest request)
     {
         var like = new Like(request.UserId, postId, LikedType.Post);
@@ -123,8 +118,7 @@ public class PostsController(AppDbContext db) : ControllerBase
         return Ok();
     }
     
-    [Authorize]
-    [HttpPost("unlike/{postId:guid}")]
+    [HttpPost("{postId:guid}/unlike")]
     public async Task<ActionResult> UnlikePostAsync(Guid postId, [FromBody] IPostsContract.UnlikePostRequest request)
     {
         var rowsDeleted = await db.Likes

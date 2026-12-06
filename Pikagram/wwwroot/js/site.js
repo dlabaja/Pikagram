@@ -5,12 +5,12 @@ function onToggleLikePost(elemId, id) {
     const elem = document.getElementById(elemId);
     // lajknuto
     if (elem.value === "true") {
-        fetch(url(`/api/posts/unlike/${id}`, {method: "post"}))
+        fetch(url(`/api/posts/${id}/unlike`), {method: "post"})
         elem.getElementsByTagName("img")[0].src = unlikedSrc;
         elem.value = "false"
-    } 
+    }
     else {
-        fetch(url(`/api/posts/like/${id}`, {method: "post"}))
+        fetch(url(`/api/posts/${id}/like`), {method: "post"})
         elem.getElementsByTagName("img")[0].src = likedSrc;
         elem.value = "true"
     }
@@ -20,12 +20,12 @@ function onToggleLikeComment(elemId, id) {
     const elem = document.getElementById(elemId);
     // lajknuto
     if (elem.value === "true") {
-        fetch(url(`/api/comments/unlike/${id}`, {method: "post"}))
+        fetch(url(`/api/comments/${id}/unlike`), {method: "post"})
         elem.getElementsByTagName("img")[0].src = unlikedSrc;
         elem.value = "false"
     }
     else {
-        fetch(url(`/api/comments/like/${id}`, {method: "post"}))
+        fetch(url(`/api/comments/${id}/like`), {method: "post"})
         elem.getElementsByTagName("img")[0].src = likedSrc;
         elem.value = "true"
     }
@@ -40,10 +40,10 @@ function postAndRefresh(url) {
 function onToggleFollow(followingId, buttonId) {
     const elem = document.getElementById(buttonId);
     if (elem.value === "true") {
-        postAndRefresh(url(`api/users/unfollow/${followingId}`))
+        postAndRefresh(url(`/api/user/${followingId}/unfollow`))
     }
     else {
-        postAndRefresh(url(`api/users/follow/${followingId}`))
+        postAndRefresh(url(`/api/user/${followingId}/follow`))
     }
 }
 

@@ -2,7 +2,7 @@ namespace PikagramClasslib.Contracts;
 
 public interface ICommentContract
 {
-    public record CreateCommentRequest(Guid UserId, string Content);
+    public record CreateCommentRequest(Guid PostId, Guid UserId, string Content);
 
     public record LikeCommentRequest(Guid UserId);
     

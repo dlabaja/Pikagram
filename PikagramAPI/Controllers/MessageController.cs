@@ -22,7 +22,7 @@ public class MessageController(AppDbContext db) : ControllerBase
         return Ok(messages);
     }
     
-    [HttpPost("send/{receiverId:guid}")]
+    [HttpPost("{receiverId:guid}/send")]
     public async Task<ActionResult> SendMessageAsync(Guid receiverId, [FromBody] IMessageContract.SendMessageRequest request)
     {
         var message = new Message(request.SenderId, receiverId, request.Content);

@@ -40,7 +40,7 @@ Jsem rád že se v roce 2026 tohle používá už akorát na backend (kde je to 
 </div>
 <partial name="Components/_Footer"/>
 <script>
-    window.apiBaseUrl = @Configuration["ApiBaseUrl"]
+    window.apiBaseUrl = "@Configuration["ApiBaseUrl"]";
 </script>
 <script src="~/js/site.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)

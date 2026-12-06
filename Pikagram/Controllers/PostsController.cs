@@ -46,8 +46,7 @@ public class PostsController(
             return Unauthorized();
         }
 
-        await commentsApi.CreateCommentAsync(postId,
-            new ICommentContract.CreateCommentRequest(userId.Value, request.Content));
+        await commentsApi.CreateCommentAsync(new ICommentContract.CreateCommentRequest(postId, userId.Value, request.Content));
 
         return LocalRedirect($"/posts/{postId}");
     }

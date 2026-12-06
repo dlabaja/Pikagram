@@ -12,27 +12,27 @@ public interface IPostsApi
     [Post("/api/posts/create")]
     Task<Guid> CreatePostAsync([Body] IPostsContract.CreatePostRequest request);
 
-    [Put("/api/posts/edit/{postId}")]
+    [Put("/api/posts/{postId}/edit")]
     Task EditPostAsync(Guid postId, [Body] IPostsContract.EditPostRequest request);
 
-    [Delete("/api/posts/delete/{postId}")]
+    [Delete("/api/posts/{postId}/delete")]
     Task DeletePostAsync(Guid postId);
 
     [Get("/api/posts/newest")]
     Task<List<Post>> GetNewestPostsAsync();
 
-    [Get("/api/posts/user/{userId}")]
+    [Get("/api/posts/{userId}/user")]
     Task<List<Post>> GetUserPostsAsync(Guid userId);
 
-    [Get("/api/posts/liked/{userId}")]
+    [Get("/api/posts/{userId}/liked")]
     Task<List<Post>> GetLikedPostsAsync(Guid userId);
 
-    [Get("/api/posts/followed/{userId}")]
+    [Get("/api/posts/{userId}/followed")]
     Task<List<Post>> GetFollowedUserPostsAsync(Guid userId);
 
-    [Post("/api/posts/like/{postId}")]
+    [Post("/api/posts/{postId}/like")]
     Task LikePostAsync(Guid postId, [Body] IPostsContract.LikePostRequest request);
 
-    [Post("/api/posts/unlike/{postId}")]
+    [Post("/api/posts/{postId}/unlike")]
     Task UnlikePostAsync(Guid postId, [Body] IPostsContract.UnlikePostRequest request);
 }

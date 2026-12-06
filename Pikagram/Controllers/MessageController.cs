@@ -22,7 +22,7 @@ public class MessageController(UserManager<User> userManager, IMessageApi messag
             return Unauthorized();
         }
 
-        var receiver = await userApi.GetUserDataAsync(receiverId);
+        var receiver = await userApi.GetUserAsync(receiverId);
 
         var messages = await messageApi.GetMessagesAsync(receiverId,
             new IMessageContract.GetMessagesRequest(senderId.Value));
