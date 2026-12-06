@@ -3,19 +3,15 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Pikagram.Utils;
 using Pikagram.ViewModels;
-using PikagramAPI.Services;
 using PikagramClasslib.Contracts;
-using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
 using PikagramClasslib.Services.Api;
-using static Pikagram.Utils.UrlUtils;
 
 namespace Pikagram.Controllers;
 
 [Route("posts")]
 public class PostsController(
     UserManager<User> userManager,
-    MediaService mediaService,
     IPostsApi postsApi,
     IUserApi userApi,
     ICommentsApi commentsApi) : Controller
@@ -73,17 +69,11 @@ public class PostsController(
             return View(model);
         }
 
+        using var ms = new MemoryStream();
+        await model.Media.CopyToAsync(ms);
+        
         var postId = await postsApi.CreatePostAsync(
-            new IPostsContract.CreatePostRequest(userId.Value, model.Text, model.Tags ?? "", MediaType.Image, ""));
-
-        var saveResult = await mediaService.SaveMedia(model.Media, "posts", postId.ToString());
-        if (!saveResult.HasValue)
-        {
-            return BadRequest("Soubor není ani obrázek, ani video");
-        }
-
-        await postsApi.EditPostAsync(postId,
-            new IPostsContract.EditPostRequest(null, null, saveResult.Value.type, saveResult.Value.relpath));
+            new IPostsContract.CreatePostRequest(userId.Value, model.Text, model.Tags ?? "", ms.ToArray()));
 
         return LocalRedirect($"/posts/{postId}");
     }
@@ -130,24 +120,14 @@ public class PostsController(
             return View(model);
         }
 
-        string? src = null;
-        MediaType? type = null;
+        using var ms = new MemoryStream();
         if (model.Media != null)
         {
-            var saveResult = await mediaService.SaveMedia(model.Media, "posts", postId.ToString());
-            if (!saveResult.HasValue)
-            {
-                return BadRequest("Soubor není ani obrázek, ani video");
-            }
-
-            // kvůli invalidaci cache v browseru, aby tam nezůstal původní obrázek
-            src = WithRandomQueryParam(saveResult.Value.relpath);
-            type = saveResult.Value.type;
+            await model.Media.CopyToAsync(ms);
         }
 
         await postsApi.EditPostAsync(postId,
-            new IPostsContract.EditPostRequest(
-                model.Text, model.Tags, type, src));
+            new IPostsContract.EditPostRequest(model.Text, model.Tags, ms.ToArray()));
 
         return LocalRedirect($"/posts/{postId}");
     }

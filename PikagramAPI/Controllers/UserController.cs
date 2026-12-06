@@ -1,14 +1,16 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PikagramAPI.Services;
 using PikagramClasslib.Contracts;
+using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
+using static PikagramAPI.Utils.UrlUtils;
 
 namespace PikagramAPI.Controllers;
 
 [ApiController]
 [Route("api/user")]
-public class UserController(AppDbContext db) : ControllerBase
+public class UserController(AppDbContext db, MediaService mediaService) : ControllerBase
 {
     [HttpPut("change-background")]
     public async Task<ActionResult> ChangeBackgroundAsync([FromBody] IUsersContract.ChangeBackgroundRequest request)
@@ -19,7 +21,19 @@ public class UserController(AppDbContext db) : ControllerBase
             return NotFound();
         }
         
-        user.ChangeBackgroundSrc(request.Src);
+        var saveResult = await mediaService.SaveMedia(new MemoryStream(request.Content), "backgrounds", user.Id.ToString());
+        if (!saveResult.HasValue)
+        {
+            return BadRequest();
+        }
+
+        if (saveResult.Value.type != MediaType.Image)
+        {
+            mediaService.RemoveMedia(saveResult.Value.relpath);
+            return BadRequest();
+        }
+        
+        user.ChangeBackgroundSrc(WithRandomQueryParam(saveResult.Value.relpath));
         await db.SaveChangesAsync();
         return Ok();
     }
@@ -33,7 +47,19 @@ public class UserController(AppDbContext db) : ControllerBase
             return NotFound();
         }
         
-        user.ChangeAvatarSrc(request.Src);
+        var saveResult = await mediaService.SaveMedia(new MemoryStream(request.Content), "avatars", user.Id.ToString());
+        if (!saveResult.HasValue)
+        {
+            return BadRequest();
+        }
+
+        if (saveResult.Value.type != MediaType.Image)
+        {
+            mediaService.RemoveMedia(saveResult.Value.relpath);
+            return BadRequest();
+        }
+        
+        user.ChangeAvatarSrc(WithRandomQueryParam(saveResult.Value.relpath));
         await db.SaveChangesAsync();
         return Ok();
     }

@@ -1,20 +1,16 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.SignalR;
 using Pikagram.ViewModels.ProfileViewModel;
-using PikagramAPI.Services;
 using PikagramClasslib.Contracts;
-using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
 using PikagramClasslib.Services.Api;
-using static Pikagram.Utils.UrlUtils;
 
 namespace Pikagram.Controllers;
 
 [Authorize]
 [Route("user")]
-public class UserController(UserManager<User> userManager, MediaService mediaService, IUserApi userApi) : Controller
+public class UserController(UserManager<User> userManager, IUserApi userApi) : Controller
 {
     [HttpPost("change-background")]
     public async Task<IActionResult> ChangeBackground(
@@ -32,22 +28,11 @@ public class UserController(UserManager<User> userManager, MediaService mediaSer
             return Unauthorized();
         }
 
-        var saveResult = await mediaService.SaveMedia(model.Media, "backgrounds", user.Id.ToString());
-        if (!saveResult.HasValue)
-        {
-            ModelState.AddModelError(string.Empty, "Neplatné pozadí");
-            return LocalRedirect(GetProfileUrl());
-        }
-
-        if (saveResult.Value.type != MediaType.Image)
-        {
-            mediaService.RemoveMedia(saveResult.Value.relpath);
-            ModelState.AddModelError(string.Empty, "Neplatný formát obrázku");
-            return LocalRedirect(GetProfileUrl());
-        }
-
+        using var ms = new MemoryStream();
+        await model.Media.CopyToAsync(ms);
+        
         await userApi.ChangeBackgroundAsync(
-            new IUsersContract.ChangeBackgroundRequest(user.Id, WithRandomQueryParam(saveResult.Value.relpath)));
+            new IUsersContract.ChangeBackgroundRequest(user.Id, ms.ToArray()));
         return LocalRedirect(GetProfileUrl());
     }
 
@@ -67,22 +52,11 @@ public class UserController(UserManager<User> userManager, MediaService mediaSer
             return Unauthorized();
         }
 
-        var saveResult = await mediaService.SaveMedia(model.Media, "avatars", user.Id.ToString());
-        if (!saveResult.HasValue)
-        {
-            ModelState.AddModelError(string.Empty, "Neplatná profilovka");
-            return LocalRedirect(GetProfileUrl());
-        }
-
-        if (saveResult.Value.type != MediaType.Image)
-        {
-            mediaService.RemoveMedia(saveResult.Value.relpath);
-            ModelState.AddModelError(string.Empty, "Neplatný formát obrázku");
-            return LocalRedirect(GetProfileUrl());
-        }
+        using var ms = new MemoryStream();
+        await model.Media.CopyToAsync(ms);
 
         await userApi.ChangeAvatarAsync(
-            new IUsersContract.ChangeAvatarRequest(user.Id, WithRandomQueryParam(saveResult.Value.relpath)));
+            new IUsersContract.ChangeAvatarRequest(user.Id, ms.ToArray()));
         return LocalRedirect(GetProfileUrl());
     }
 

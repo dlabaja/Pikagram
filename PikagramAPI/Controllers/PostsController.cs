@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PikagramAPI.Services;
 using PikagramClasslib.Contracts;
 using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
+using static PikagramAPI.Utils.UrlUtils;
 
 namespace PikagramAPI.Controllers;
 
@@ -12,7 +14,7 @@ namespace PikagramAPI.Controllers;
 
 [ApiController]
 [Route("api/posts")]
-public class PostsController(AppDbContext db) : ControllerBase
+public class PostsController(AppDbContext db, MediaService mediaService) : ControllerBase
 {
     [HttpGet("{postId:guid}")]
     public async Task<ActionResult<Post>> GetPostAsync(Guid postId)
@@ -28,7 +30,15 @@ public class PostsController(AppDbContext db) : ControllerBase
     [HttpPost("create")]
     public async Task<ActionResult<Guid>> CreatePostAsync([FromBody] IPostsContract.CreatePostRequest request)
     {
-        var post = new Post(request.UserId, request.Description, request.Tags, request.MediaSrc, request.MediaType);
+        var post = new Post(request.UserId, request.Description, request.Tags, "", MediaType.Image);
+        var saveResult = await mediaService.SaveMedia(new MemoryStream(request.Content), "posts", post.Id.ToString());
+        if (!saveResult.HasValue)
+        {
+            return BadRequest();
+        }
+        
+        post.ChangeSrc(saveResult.Value.relpath, saveResult.Value.type);
+        
         db.Posts.Add(post);
         await db.SaveChangesAsync();
         return Ok(post.Id);
@@ -42,10 +52,25 @@ public class PostsController(AppDbContext db) : ControllerBase
         {
             return NotFound();
         }
+
+        string? src = null;
+        MediaType? type = null;
+        if (request.Content != null)
+        {
+            var saveResult = await mediaService.SaveMedia(new MemoryStream(request.Content), "posts", postId.ToString());
+            if (!saveResult.HasValue)
+            {
+                return BadRequest();
+            }
+
+            // kvůli invalidaci cache v browseru, aby tam nezůstal původní obrázek
+            src = WithRandomQueryParam(saveResult.Value.relpath);
+            type = saveResult.Value.type;
+        }
         
         post.ChangeText(request.Description ?? post.Text);
         post.ChangeTags(request.Tags ?? post.Tags);
-        post.ChangeSrc(request.MediaSrc ?? post.MediaSrc, request.MediaType ?? post.MediaType);
+        post.ChangeSrc(src ?? post.MediaSrc, type ?? post.MediaType);
         await db.SaveChangesAsync();
         return Ok();
     }

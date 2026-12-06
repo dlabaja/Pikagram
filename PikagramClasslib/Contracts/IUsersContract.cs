@@ -2,9 +2,9 @@ namespace PikagramClasslib.Contracts;
 
 public interface IUsersContract
 {
-    public record ChangeBackgroundRequest(Guid UserId, string Src);
+    public record ChangeBackgroundRequest(Guid UserId, byte[] Content);
 
-    public record ChangeAvatarRequest(Guid UserId, string Src);
+    public record ChangeAvatarRequest(Guid UserId, byte[] Content);
 
     public record ChangeBioRequest(Guid UserId, string Bio);
 

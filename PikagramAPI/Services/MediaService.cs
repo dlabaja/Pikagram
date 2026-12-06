@@ -14,9 +14,8 @@ public class MediaService
         _environment = environment;
     }
     
-    public async Task<(string relpath, MediaType type)?> SaveMedia(IFormFile file, string mediaFolderName, string name)
+    public async Task<(string relpath, MediaType type)?> SaveMedia(Stream stream, string mediaFolderName, string name)
     {
-        var stream = file.OpenReadStream();
         var fileType = await FileTypeChecker.FileTypeValidator.GetFileTypeAsync(stream);
         stream.Position = 0;
         if (_imgFormats.Contains(fileType.Extension.ToLower()))
