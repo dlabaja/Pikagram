@@ -1,20 +1,20 @@
 @using PikagramClasslib.Enums
 @using PikagramClasslib.Models
 
-<div class="post__container" id="@Post.Id">
-    <div class="post__media-container">
+<div class="container" id="@Post.Id">
+    <div class="media-container">
         @if (Post.MediaType == MediaType.Image)
         {
-            <img src="@Post.MediaSrc" alt="post" class="post__media"/>
+            <img src="@MediaUrlService.Url(Post.MediaSrc)" alt="post" class="media"/>
         }
         else
         {
-            <video src="@Post.MediaSrc" class="post__media" controls></video>
+            <video src="@MediaUrlService.Url(Post.MediaSrc)" class="media" controls></video>
         }
     </div>
-    <div class="post__content">
-        <div class="post__author">
-            <img src="@Post.Author.AvatarSrc" class="post__avatar"/>
+    <div class="content">
+        <div class="author">
+            <img src="@MediaUrlService.Url(Post.Author.AvatarSrc)" class="avatar"/>
             <a asp-controller="Profile" asp-action="@Post.Author.UserName">
                 <p>@@@Post.Author.UserName</p>
             </a>
@@ -22,16 +22,16 @@
         <small>@Post.DatePublished.ToString("dd. MM. yyyy")</small>
         <p>@Post.Text</p>
         <p>@Post.FormatTags()</p>
-        <form class="post__comment-form">
+        <form class="comment-form">
             <textarea name="Content" placeholder="Sem napište komentář" required></textarea>
             <div>
                 <button type="submit">Okomentovat</button>
             </div>
         </form>
-        <div class="post__comments">
+        <div class="comments">
             @foreach (var comment in Post.Comments)
             {
-                <partial name="Components/_Comment" model="@(comment)"/>
+                <CommentComponent Comment="comment"></CommentComponent>
             }
         </div>
     </div>

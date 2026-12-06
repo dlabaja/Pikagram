@@ -2,11 +2,15 @@
 @using Blazorgram.Shared
 @using PikagramClasslib.Services.Api
 @using Post = PikagramClasslib.Models.Post
-@inject IPostsApi postsApi
+@inject IPostsApi PostsApi
 
 <PageTitle>Blazorgram</PageTitle>
 
-<div>
+<div class="container">
+    @if (_isOffline)
+    {
+        <h2>OFFLINE, ZAPNĚTE BACKEND</h2>
+    }
     @foreach (var post in _posts)
     {
         <PostComponent Post="post"></PostComponent>
@@ -15,9 +19,17 @@
 
 @code {
     private List<Post> _posts = [];
+    private bool _isOffline = false;
     
     protected override async Task OnInitializedAsync()
     {
-        _posts = await postsApi.GetNewestPostsAsync();
+        try
+        {
+            _posts = await PostsApi.GetNewestPostsAsync();
+        }
+        catch
+        {
+            _isOffline = true;
+        }
     }
 }
