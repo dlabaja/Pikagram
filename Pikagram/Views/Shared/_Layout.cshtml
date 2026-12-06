@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inject IConfiguration Configuration
+
+<!DOCTYPE html>
 <html lang="cs">
 <head>
     <meta charset="utf-8"/>
@@ -37,6 +39,9 @@ Jsem rád že se v roce 2026 tohle používá už akorát na backend (kde je to 
     </main>
 </div>
 <partial name="Components/_Footer"/>
+<script>
+    window.apiBaseUrl = @Configuration["ApiBaseUrl"]
+</script>
 <script src="~/js/site.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
 
