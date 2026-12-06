@@ -2,7 +2,7 @@ using PikagramClasslib.Contracts;
 using PikagramClasslib.Models;
 using Refit;
 
-namespace Pikagram.Services.Api;
+namespace PikagramClasslib.Services.Api;
 
 public interface IUserApi
 {

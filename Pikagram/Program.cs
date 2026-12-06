@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Pikagram.Services;
-using Pikagram.Services.Api;
 using PikagramAPI;
 using PikagramClasslib.Models;
+using PikagramClasslib.Services.Api;
 using Refit;
 
 var builder = WebApplication.CreateBuilder(args);

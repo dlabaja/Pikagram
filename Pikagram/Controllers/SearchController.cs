@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Pikagram.Services.Api;
 using Pikagram.ViewModels;
 using PikagramClasslib.Models;
+using PikagramClasslib.Services.Api;
 
 namespace Pikagram.Controllers;
 

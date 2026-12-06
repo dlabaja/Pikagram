@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Pikagram.Services;
-using Pikagram.Services.Api;
 using Pikagram.ViewModels.ProfileViewModel;
 using PikagramClasslib.Contracts;
 using PikagramClasslib.Enums;
 using PikagramClasslib.Models;
+using PikagramClasslib.Services.Api;
 using static Pikagram.Utils.UrlUtils;
 
 namespace Pikagram.Controllers;
