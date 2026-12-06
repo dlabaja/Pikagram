@@ -147,13 +147,13 @@ namespace Pikagram.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Comment", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Comment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("AuthorId")
+                    b.Property<Guid?>("AuthorId")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("DatePublished")
@@ -176,7 +176,7 @@ namespace Pikagram.Migrations
                     b.ToTable("Comments");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Follower", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Follower", b =>
                 {
                     b.Property<Guid>("FollowerId")
                         .HasColumnType("TEXT");
@@ -191,7 +191,7 @@ namespace Pikagram.Migrations
                     b.ToTable("Followers");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Like", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Like", b =>
                 {
                     b.Property<Guid>("UserId")
                         .HasColumnType("TEXT");
@@ -207,7 +207,7 @@ namespace Pikagram.Migrations
                     b.ToTable("Likes");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Message", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Message", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -236,7 +236,7 @@ namespace Pikagram.Migrations
                     b.ToTable("Messages");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Post", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Post", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -273,7 +273,7 @@ namespace Pikagram.Migrations
                     b.ToTable("Posts");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.User", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -374,7 +374,7 @@ namespace Pikagram.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", null)
+                    b.HasOne("PikagramClasslib.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -383,7 +383,7 @@ namespace Pikagram.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", null)
+                    b.HasOne("PikagramClasslib.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -398,7 +398,7 @@ namespace Pikagram.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Pikagram.Models.User", null)
+                    b.HasOne("PikagramClasslib.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -407,22 +407,20 @@ namespace Pikagram.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", null)
+                    b.HasOne("PikagramClasslib.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Comment", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Comment", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", "Author")
+                    b.HasOne("PikagramClasslib.Models.User", "Author")
                         .WithMany("Comments")
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("AuthorId");
 
-                    b.HasOne("Pikagram.Models.Post", "Post")
+                    b.HasOne("PikagramClasslib.Models.Post", "Post")
                         .WithMany("Comments")
                         .HasForeignKey("PostId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -433,15 +431,15 @@ namespace Pikagram.Migrations
                     b.Navigation("Post");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Follower", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Follower", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", "FollowerUser")
+                    b.HasOne("PikagramClasslib.Models.User", "FollowerUser")
                         .WithMany("Following")
                         .HasForeignKey("FollowerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Pikagram.Models.User", "FollowingUser")
+                    b.HasOne("PikagramClasslib.Models.User", "FollowingUser")
                         .WithMany("Followers")
                         .HasForeignKey("FollowingId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -452,9 +450,9 @@ namespace Pikagram.Migrations
                     b.Navigation("FollowingUser");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Like", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Like", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", "User")
+                    b.HasOne("PikagramClasslib.Models.User", "User")
                         .WithMany("Likes")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -463,15 +461,15 @@ namespace Pikagram.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Message", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Message", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", "Receiver")
+                    b.HasOne("PikagramClasslib.Models.User", "Receiver")
                         .WithMany()
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Pikagram.Models.User", "Sender")
+                    b.HasOne("PikagramClasslib.Models.User", "Sender")
                         .WithMany()
                         .HasForeignKey("SenderId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -482,9 +480,9 @@ namespace Pikagram.Migrations
                     b.Navigation("Sender");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Post", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Post", b =>
                 {
-                    b.HasOne("Pikagram.Models.User", "Author")
+                    b.HasOne("PikagramClasslib.Models.User", "Author")
                         .WithMany("Posts")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -493,12 +491,12 @@ namespace Pikagram.Migrations
                     b.Navigation("Author");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.Post", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.Post", b =>
                 {
                     b.Navigation("Comments");
                 });
 
-            modelBuilder.Entity("Pikagram.Models.User", b =>
+            modelBuilder.Entity("PikagramClasslib.Models.User", b =>
                 {
                     b.Navigation("Comments");
 
