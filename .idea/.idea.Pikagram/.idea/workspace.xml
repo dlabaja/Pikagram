@@ -12,27 +12,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0343df2c-5bd8-4bc8-ae61-94f96b559a01" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Pikagram/Services/Api/ICommentsApi.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Pikagram/Services/Api/IMessageApi.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Pikagram/Services/Api/IPostsApi.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Pikagram/Services/Api/IUserApi.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Pikagram/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Pikagram/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/HomeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/HomeController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/MessageController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/MessageController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/PostsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/PostsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/ProfileController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/ProfileController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/SearchController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/SearchController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Controllers/UserController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Controllers/UserController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Pikagram.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Pikagram.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pikagram/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramAPI/Controllers/CommentsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramAPI/Controllers/CommentsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramAPI/Controllers/MessageController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramAPI/Controllers/MessageController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramAPI/Controllers/UserController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramAPI/Controllers/UserController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/PikagramAPI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramAPI/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramAPI/Utils/UrlUtils.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pikagram/Utils/UrlUtils.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramAPI/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramAPI/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PikagramClasslib/PikagramClasslib.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/PikagramClasslib/PikagramClasslib.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,6 +22,7 @@
   <component name="DatabaseLocalColorSettings">
     <colors>
       <entry key="25fdd759-9f7f-4d0b-a033-24950a0aa435" value="" />
+      <entry key="2cf82850-7dbc-4500-b4fe-d40de4363cf5" value="" />
     </colors>
   </component>
   <component name="DpaMonitoringSettings">
